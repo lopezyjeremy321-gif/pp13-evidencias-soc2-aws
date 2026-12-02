@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pp13-evidencias-soc2-aws.vercel.app/sitemap.xml

@@ -1,0 +1,108 @@
+{
+ "us-east-1": [
+  {
+   "GroupId": "sg-e7fb5e81886c61941",
+   "IpPermissionsEgress": [],
+   "Tags": [],
+   "VpcId": "vpc-bbcbb0af15e4558ef",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-e7fb5e81886c61941",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-78e3579db9a42cf6c",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-bbcbb0af15e4558ef",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-78e3579db9a42cf6c",
+   "OwnerId": "123456789012",
+   "GroupName": "agenda-ceiba-admin",
+   "Description": "Acceso admin (demo)",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 22,
+     "ToPort": 22,
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "Description": "SSH solo desde la VPN",
+       "CidrIp": "10.20.0.0/16"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  },
+  {
+   "GroupId": "sg-ffeb16b5f82a13aaf",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [
+    {
+     "Key": "publico-intencional",
+     "Value": "si"
+    }
+   ],
+   "VpcId": "vpc-bbcbb0af15e4558ef",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-ffeb16b5f82a13aaf",
+   "OwnerId": "123456789012",
+   "GroupName": "agenda-ceiba-web",
+   "Description": "Web publica (demo)",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 443,
+     "ToPort": 443,
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  }
+ ],
+ "us-west-2": [
+  {
+   "GroupId": "sg-e1754cb75fee2c4b6",
+   "IpPermissionsEgress": [],
+   "Tags": [],
+   "VpcId": "vpc-f5d13a592a5d68365",
+   "SecurityGroupArn": "arn:aws:ec2:us-west-2:123456789012:security-group/sg-e1754cb75fee2c4b6",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  }
+ ]
+}

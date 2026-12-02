@@ -1,0 +1,1570 @@
+{
+ "fecha": "2026-12-02",
+ "simulacion": "moto 5.2.6 (servidor local, cuenta ficticia 123456789012)",
+ "controles_comprobados": 25,
+ "regiones": [
+  "us-east-1",
+  "us-west-2"
+ ],
+ "sembrados": [
+  {
+   "id": "S01",
+   "es": "Root sin MFA",
+   "en": "Root user without MFA",
+   "controles": [
+    "iam_root_mfa"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S02",
+   "es": "Sin política de contraseñas",
+   "en": "No password policy",
+   "controles": [
+    "iam_politica_contrasenas"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S03",
+   "es": "Usuaria con consola y sin MFA (ana.demo)",
+   "en": "Console user without MFA (ana.demo)",
+   "controles": [
+    "iam_consola_mfa"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S04",
+   "es": "Clave de acceso de 400 días (ci-deploy)",
+   "en": "400-day-old access key (ci-deploy)",
+   "controles": [
+    "iam_claves_rotadas_90d"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S05",
+   "es": "Política «*:*» adjunta directamente a un usuario",
+   "en": "“*:*” policy attached directly to a user",
+   "controles": [
+    "iam_sin_politicas_admin_total",
+    "iam_politicas_por_grupo"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S06",
+   "es": "Bucket agenda-ceiba-adjuntos-demo público por política y ACL",
+   "en": "Bucket agenda-ceiba-adjuntos-demo public via policy and ACL",
+   "controles": [
+    "s3_bucket_no_publico"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S07",
+   "es": "Bucket agenda-ceiba-adjuntos-demo sin cifrado, sin TLS obligatorio y sin versionado",
+   "en": "Bucket agenda-ceiba-adjuntos-demo without encryption, TLS-only policy or versioning",
+   "controles": [
+    "s3_cifrado_por_defecto",
+    "s3_solo_tls",
+    "s3_versionado"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S08",
+   "es": "Cuenta sin bloqueo de acceso público de S3",
+   "en": "No account-level S3 Block Public Access",
+   "controles": [
+    "s3_cuenta_bloqueo_publico"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S09",
+   "es": "Grupo de seguridad con SSH y RDP abiertos a 0.0.0.0/0",
+   "en": "Security group with SSH and RDP open to 0.0.0.0/0",
+   "controles": [
+    "ec2_sg_sin_puertos_admin_abiertos"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S10",
+   "es": "Grupo de seguridad por defecto con reglas",
+   "en": "Default security group with rules",
+   "controles": [
+    "ec2_sg_por_defecto_cerrado"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S11",
+   "es": "EBS sin cifrado por defecto en las dos regiones",
+   "en": "EBS default encryption off in both regions",
+   "controles": [
+    "ec2_ebs_cifrado_por_defecto"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S12",
+   "es": "RDS sin cifrar, público y sin copias automáticas",
+   "en": "RDS unencrypted, public and without automated backups",
+   "controles": [
+    "rds_cifrado",
+    "rds_no_publico",
+    "rds_copias_7_dias"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S13",
+   "es": "Clave KMS sin rotación",
+   "en": "KMS key without rotation",
+   "controles": [
+    "kms_rotacion"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S14",
+   "es": "Sin CloudTrail",
+   "en": "No CloudTrail",
+   "controles": [
+    "cloudtrail_multirregion",
+    "cloudtrail_validacion_archivos"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S15",
+   "es": "Sin GuardDuty",
+   "en": "No GuardDuty",
+   "controles": [
+    "guardduty_activo"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S16",
+   "es": "Sin AWS Config",
+   "en": "No AWS Config",
+   "controles": [
+    "config_grabando"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S17",
+   "es": "Sin Security Hub",
+   "en": "No Security Hub",
+   "controles": [
+    "securityhub_activo"
+   ],
+   "detectado": true
+  },
+  {
+   "id": "S18",
+   "es": "Sin plan de AWS Backup",
+   "en": "No AWS Backup plan",
+   "controles": [
+    "backup_plan"
+   ],
+   "detectado": true
+  }
+ ],
+ "sembrados_total": 18,
+ "sembrados_detectados": 18,
+ "buenas": [
+  {
+   "id": "B01",
+   "es": "Bucket agenda-ceiba-registros-demo privado, cifrado, versionado y con TLS obligatorio",
+   "en": "Bucket agenda-ceiba-registros-demo private, encrypted, versioned, TLS-only",
+   "sin_falso_positivo": true
+  },
+  {
+   "id": "B02",
+   "es": "Grupo de seguridad web con 443 abierto, marcado publico-intencional=si",
+   "en": "Web security group with 443 open, tagged publico-intencional=si",
+   "sin_falso_positivo": true
+  },
+  {
+   "id": "B03",
+   "es": "Root sin claves de acceso",
+   "en": "Root has no access keys",
+   "sin_falso_positivo": true
+  }
+ ],
+ "antes": {
+  "controles_ok": 1,
+  "controles_total": 25,
+  "pct_controles": 4,
+  "hallazgos_ok": 8,
+  "hallazgos_total": 37,
+  "pct_hallazgos": 22,
+  "errores": [],
+  "fallan": [
+   "iam_root_mfa",
+   "iam_politica_contrasenas",
+   "iam_consola_mfa",
+   "iam_claves_rotadas_90d",
+   "iam_sin_politicas_admin_total",
+   "iam_politicas_por_grupo",
+   "s3_cuenta_bloqueo_publico",
+   "s3_bucket_no_publico",
+   "s3_cifrado_por_defecto",
+   "s3_solo_tls",
+   "s3_versionado",
+   "ec2_sg_sin_puertos_admin_abiertos",
+   "ec2_sg_por_defecto_cerrado",
+   "ec2_ebs_cifrado_por_defecto",
+   "rds_cifrado",
+   "rds_no_publico",
+   "rds_copias_7_dias",
+   "kms_rotacion",
+   "cloudtrail_multirregion",
+   "cloudtrail_validacion_archivos",
+   "guardduty_activo",
+   "config_grabando",
+   "securityhub_activo",
+   "backup_plan"
+  ],
+  "recursos_publicos_no_intencionados": 3,
+  "recursos_publicos_intencionales": [
+   "us-east-1/agenda-ceiba-web"
+  ],
+  "llamadas_api_lectura": 85,
+  "carpeta": "D:/ClaudeBrain/proyectos/pp13-evidencias-soc2-aws/muestras/evidencias/2026-12-02-antes"
+ },
+ "despues": {
+  "controles_ok": 24,
+  "controles_total": 25,
+  "pct_controles": 96,
+  "hallazgos_ok": 39,
+  "hallazgos_total": 40,
+  "pct_hallazgos": 98,
+  "errores": [],
+  "fallan": [
+   "iam_root_mfa"
+  ],
+  "recursos_publicos_no_intencionados": 0,
+  "recursos_publicos_intencionales": [
+   "us-east-1/agenda-ceiba-web"
+  ],
+  "llamadas_api_lectura": 85,
+  "carpeta": "D:/ClaudeBrain/proyectos/pp13-evidencias-soc2-aws/muestras/evidencias/2026-12-02-despues"
+ },
+ "iac": {
+  "herramienta": "OpenTofu v1.13.11",
+  "init_ok": true,
+  "apply_ok": true,
+  "recursos_en_estado": 47,
+  "apply_final": "[30s elapsed]\nmodule.linea_base.aws_db_snapshot.origen: Creation complete after 30s [id=agenda-ceiba-db-antes-de-cifrar]\nmodule.linea_base.aws_db_snapshot_copy.cifrada: Creating...\nmodule.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [10s elapsed]\nmodule.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [20s elapsed]\nmodule.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [30s elapsed]\nmodule.linea_base.aws_db_snapshot_copy.cifrada: Creation complete after 30s [id=agenda-ceiba-db-cifrada]\n\nApply complete! Resources: 2 imported, 40 added, 2 changed, 0 destroyed.\n"
+ },
+ "complementos_simulacion": [
+  {
+   "id": "C1",
+   "es": "Bloqueo de acceso público de S3 en la cuenta (S3 Control usa el host <cuenta>.127.0.0.1, que no resuelve)",
+   "en": "Account-level S3 Block Public Access (S3 Control uses the <account>.127.0.0.1 host, which doesn't resolve)",
+   "hecho": true
+  },
+  {
+   "id": "C2",
+   "es": "CloudTrail multirregión con validación (moto no enruta la cabecera del SDK de Go: 404)",
+   "en": "Multi-region CloudTrail with validation (moto doesn't route the Go SDK header: 404)",
+   "hecho": true
+  },
+  {
+   "id": "C3",
+   "es": "Security Hub en las dos regiones (moto no implementa UpdateSecurityHubConfiguration)",
+   "en": "Security Hub in both regions (moto lacks UpdateSecurityHubConfiguration)",
+   "hecho": true
+  },
+  {
+   "id": "C4",
+   "es": "Restaurar RDS desde la copia cifrada que creó la IaC (el proveedor se queda esperando contra moto)",
+   "en": "Restore RDS from the encrypted copy the IaC created (the provider hangs waiting against moto)",
+   "hecho": true
+  }
+ ],
+ "operaciones": [
+  {
+   "id": "O1",
+   "es": "Borrar la clave de acceso vieja de ci-deploy (el CI ya asume el rol OIDC)",
+   "en": "Delete ci-deploy's old access key (CI now assumes the OIDC role)",
+   "paso": "O1",
+   "hecho": true
+  },
+  {
+   "id": "O2",
+   "es": "Quitar la política «AdminTodo», borrarla y retirar el usuario ci-deploy",
+   "en": "Detach and delete the “AdminTodo” policy and retire the ci-deploy user",
+   "paso": "O2",
+   "hecho": true
+  },
+  {
+   "id": "O3",
+   "es": "ana.demo registra su dispositivo MFA (acción de la usuaria; simulada con un MFA virtual de moto)",
+   "en": "ana.demo enrolls her MFA device (user action; simulated with a moto virtual MFA)",
+   "paso": "O3",
+   "hecho": true,
+   "nota": "simulado"
+  },
+  {
+   "id": "O4",
+   "es": "Retirar la base RDS sin cifrar tras pasar el tráfico a la copia cifrada (con instantánea final)",
+   "en": "Retire the unencrypted RDS after cutover to the encrypted copy (with a final snapshot)",
+   "paso": "O4",
+   "hecho": true
+  },
+  {
+   "id": "O5",
+   "es": "MFA del usuario root: la activa el dueño desde la consola. NO se simula",
+   "en": "Root user MFA: the owner enables it in the console. NOT simulated",
+   "paso": "O5",
+   "hecho": false,
+   "nota": "requiere al dueño de la cuenta en la consola"
+  }
+ ],
+ "prowler": {
+  "antes": {
+   "ejecutado": true,
+   "imagen": "prowlercloud/prowler:5.53.0",
+   "codigo_salida": 0,
+   "segundos": 130,
+   "stderr_final": "",
+   "hallazgos": 60,
+   "pass": 11,
+   "fail": 47,
+   "manual": 2,
+   "checks": 46,
+   "pct_pass": 19,
+   "por_check": {
+    "bedrock_model_invocation_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "cloudtrail_bedrock_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_multi_region_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "cloudtrail_s3_dataevents_read_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_s3_dataevents_write_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_acls_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_gateways_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_route_tables_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_vpcs_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_cross_account_sharing_disabled": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_aws_config_configuration_changes_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_cloudtrail_configuration_changes_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_authentication_failures": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_aws_organizations_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_for_s3_bucket_policy_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_policy_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_root_usage": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_security_group_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_unauthorized_api_calls": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "config_recorder_all_regions_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_any_port": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_22": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_3389": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "guardduty_is_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "iam_customer_attached_policy_no_administrative_privileges": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "iam_policy_attached_only_to_group_or_roles": {
+     "PASS": 1,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "iam_policy_no_full_access_to_cloudtrail": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "iam_policy_no_wildcard_marketplace_subscribe": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "iam_user_accesskey_unused": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_user_console_access_unused": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "kms_cmk_rotation_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "kms_key_enclave_attestation_unknown_image": {
+     "PASS": 0,
+     "FAIL": 0,
+     "MANUAL": 1
+    },
+    "kms_key_enclave_debug_attestation_detected": {
+     "PASS": 0,
+     "FAIL": 0,
+     "MANUAL": 1
+    },
+    "rds_instance_backup_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_copy_tags_to_snapshots": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_deletion_protection": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_integration_cloudwatch_logs": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_no_public_access": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "rds_instance_storage_encrypted": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_default_encryption": {
+     "PASS": 1,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_kms_encryption": {
+     "PASS": 1,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_object_lock": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "s3_bucket_object_versioning": {
+     "PASS": 1,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_public_access": {
+     "PASS": 1,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_server_access_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "securityhub_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    }
+   },
+   "checks_con_fail": 40
+  },
+  "despues": {
+   "ejecutado": true,
+   "imagen": "prowlercloud/prowler:5.53.0",
+   "codigo_salida": 0,
+   "segundos": 130,
+   "stderr_final": "",
+   "hallazgos": 75,
+   "pass": 40,
+   "fail": 33,
+   "manual": 2,
+   "checks": 56,
+   "pct_pass": 55,
+   "por_check": {
+    "backup_plans_exist": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "backup_vaults_encrypted": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "bedrock_full_access_policy_attached": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "bedrock_model_invocation_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 2,
+     "MANUAL": 0
+    },
+    "cloudtrail_bedrock_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_cloudwatch_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_log_file_validation_enabled": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "cloudtrail_logs_s3_bucket_access_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_multi_region_enabled": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "cloudtrail_s3_dataevents_read_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudtrail_s3_dataevents_write_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_acls_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_gateways_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_network_route_tables_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_changes_to_vpcs_alarm_configured": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_cross_account_sharing_disabled": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_aws_config_configuration_changes_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_cloudtrail_configuration_changes_enabled": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_authentication_failures": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_aws_organizations_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_for_s3_bucket_policy_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_policy_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_root_usage": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_security_group_changes": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "cloudwatch_log_metric_filter_unauthorized_api_calls": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "config_recorder_all_regions_enabled": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_any_port": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_22": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_3389": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "guardduty_is_enabled": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "guardduty_no_high_severity_findings": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_aws_attached_policy_no_administrative_privileges": {
+     "PASS": 3,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_customer_attached_policy_no_administrative_privileges": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_inline_policy_allows_privilege_escalation": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_inline_policy_no_administrative_privileges": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_inline_policy_no_wildcard_marketplace_subscribe": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_policy_attached_only_to_group_or_roles": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_policy_no_full_access_to_cloudtrail": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_policy_no_wildcard_marketplace_subscribe": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_user_accesskey_unused": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "iam_user_console_access_unused": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "kms_cmk_rotation_enabled": {
+     "PASS": 2,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "kms_key_enclave_attestation_unknown_image": {
+     "PASS": 0,
+     "FAIL": 0,
+     "MANUAL": 1
+    },
+    "kms_key_enclave_debug_attestation_detected": {
+     "PASS": 0,
+     "FAIL": 0,
+     "MANUAL": 1
+    },
+    "rds_instance_backup_enabled": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "rds_instance_copy_tags_to_snapshots": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_deletion_protection": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_integration_cloudwatch_logs": {
+     "PASS": 0,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "rds_instance_no_public_access": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "rds_instance_storage_encrypted": {
+     "PASS": 1,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "s3_bucket_default_encryption": {
+     "PASS": 3,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "s3_bucket_kms_encryption": {
+     "PASS": 2,
+     "FAIL": 1,
+     "MANUAL": 0
+    },
+    "s3_bucket_object_lock": {
+     "PASS": 0,
+     "FAIL": 3,
+     "MANUAL": 0
+    },
+    "s3_bucket_object_versioning": {
+     "PASS": 3,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "s3_bucket_public_access": {
+     "PASS": 3,
+     "FAIL": 0,
+     "MANUAL": 0
+    },
+    "s3_bucket_server_access_logging_enabled": {
+     "PASS": 0,
+     "FAIL": 3,
+     "MANUAL": 0
+    }
+   },
+   "checks_con_fail": 28
+  }
+ },
+ "segundos": 341,
+ "costo": {
+  "laboratorio_simulado_usd": 0,
+  "nota": "Cuenta simulada con moto: no hay factura. El costo de una cuenta real no se midió."
+ },
+ "por_control": [
+  {
+   "id": "iam_root_mfa",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "El usuario root tiene MFA",
+    "en": "Root user has MFA"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "root: AccountMFAEnabled=0"
+     ]
+    },
+    "despues": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "root: AccountMFAEnabled=0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "iam_root_sin_claves",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "El usuario root no tiene claves de acceso",
+    "en": "Root user has no access keys"
+   },
+   "fases": {
+    "antes": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "iam_politica_contrasenas",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Política de contraseñas fuerte (≥14, sin reutilizar 24)",
+    "en": "Strong password policy (≥14, 24 reuse prevention)"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "cuenta: Sin política de contraseñas"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "iam_consola_mfa",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Todo usuario con consola tiene MFA",
+    "en": "Every console user has MFA"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "ana.demo: Consola activa; dispositivos MFA: 0"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "iam_claves_rotadas_90d",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Claves de acceso activas de 90 días o menos",
+    "en": "Active access keys are 90 days old or less"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "ci-deploy/LJGC: Clave activa de 400 días"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "iam_sin_politicas_admin_total",
+   "tsc": [
+    "CC6.3"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Ninguna política propia adjunta concede «*» sobre «*»",
+    "en": "No attached custom policy grants “*” on “*”"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "AdminTodo: Permite «*» sobre «*»"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "iam_politicas_por_grupo",
+   "tsc": [
+    "CC6.3"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Los permisos se dan por grupo o rol, no al usuario",
+    "en": "Permissions go through groups or roles, not users"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 2,
+     "fallos": [
+      "ci-deploy: 1 políticas directas al usuario"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "s3_cuenta_bloqueo_publico",
+   "tsc": [
+    "CC6.1",
+    "CC6.6"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Bloqueo de acceso público de S3 en la cuenta",
+    "en": "Account-level S3 Block Public Access"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "cuenta: Bloqueo de acceso público de cuenta: ausente o parcial"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "s3_bucket_no_publico",
+   "tsc": [
+    "CC6.1",
+    "CC6.6"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "Ningún bucket es público",
+    "en": "No bucket is public"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 2,
+     "fallos": [
+      "agenda-ceiba-adjuntos-demo: ACL READ para todos; política Allow con Principal «*»"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 3,
+     "hallazgos_total": 3,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "s3_cifrado_por_defecto",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Buckets con cifrado por defecto",
+    "en": "Buckets have default encryption"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 2,
+     "fallos": [
+      "agenda-ceiba-adjuntos-demo: Sin cifrado por defecto configurado"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 3,
+     "hallazgos_total": 3,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "s3_solo_tls",
+   "tsc": [
+    "CC6.7"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Buckets que rechazan peticiones sin TLS",
+    "en": "Buckets deny non-TLS requests"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 2,
+     "fallos": [
+      "agenda-ceiba-adjuntos-demo: No exige TLS"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 3,
+     "hallazgos_total": 3,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "s3_versionado",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Buckets con versionado",
+    "en": "Buckets have versioning"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 2,
+     "fallos": [
+      "agenda-ceiba-adjuntos-demo: Versionado: Desactivado"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 3,
+     "hallazgos_total": 3,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "ec2_sg_sin_puertos_admin_abiertos",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "SSH y RDP no están abiertos a Internet",
+    "en": "SSH and RDP are not open to the Internet"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 3,
+     "fallos": [
+      "us-east-1/agenda-ceiba-admin: SSH/RDP abiertos a Internet"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "ec2_sg_por_defecto_cerrado",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "El grupo de seguridad por defecto no tiene reglas",
+    "en": "Default security group has no rules"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 2,
+     "fallos": [
+      "us-east-1/sg-e7fb5e81886c61941: 2 reglas en el grupo por defecto",
+      "us-west-2/sg-e1754cb75fee2c4b6: 1 reglas en el grupo por defecto"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "ec2_ebs_cifrado_por_defecto",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Cifrado de EBS por defecto en cada región",
+    "en": "EBS encryption by default in every region"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 2,
+     "fallos": [
+      "us-east-1: Cifrado EBS por defecto",
+      "us-west-2: Cifrado EBS por defecto"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "rds_cifrado",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Bases de datos RDS cifradas",
+    "en": "RDS databases are encrypted"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "us-east-1/agenda-ceiba-db: StorageEncrypted=False"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "rds_no_publico",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "Bases de datos RDS no accesibles desde Internet",
+    "en": "RDS databases are not publicly accessible"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "us-east-1/agenda-ceiba-db: PubliclyAccessible=True"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "rds_copias_7_dias",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Copias automáticas de RDS de 7 días o más",
+    "en": "RDS automated backups kept 7 days or more"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "us-east-1/agenda-ceiba-db: Retención 0 días"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "kms_rotacion",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Claves KMS del cliente con rotación anual",
+    "en": "Customer KMS keys rotate yearly"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "us-east-1/agenda-ceiba-app (demo): Rotación anual: no"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "cloudtrail_multirregion",
+   "tsc": [
+    "CC7.2",
+    "CC8.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "CloudTrail multirregión registrando",
+    "en": "Multi-region CloudTrail is logging"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "cuenta: Rastros multirregión registrando: ninguno"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "cloudtrail_validacion_archivos",
+   "tsc": [
+    "CC7.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Validación de integridad de los registros de CloudTrail",
+    "en": "CloudTrail log file validation"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "cuenta: Sin rastros de CloudTrail"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "guardduty_activo",
+   "tsc": [
+    "CC7.2"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "GuardDuty activo en cada región",
+    "en": "GuardDuty enabled in every region"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 2,
+     "fallos": [
+      "us-east-1: 0 detectores",
+      "us-west-2: 0 detectores"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "config_grabando",
+   "tsc": [
+    "CC7.1",
+    "CC8.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "AWS Config grabando en cada región",
+    "en": "AWS Config recording in every region"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 2,
+     "fallos": [
+      "us-east-1: 0 grabadores",
+      "us-west-2: 0 grabadores"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "securityhub_activo",
+   "tsc": [
+    "CC7.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Security Hub activo en cada región",
+    "en": "Security Hub enabled in every region"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 2,
+     "fallos": [
+      "us-east-1: Cuenta no suscrita a Security Hub",
+      "us-west-2: Cuenta no suscrita a Security Hub"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 2,
+     "hallazgos_total": 2,
+     "fallos": []
+    }
+   }
+  },
+  {
+   "id": "backup_plan",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Hay un plan de AWS Backup",
+    "en": "An AWS Backup plan exists"
+   },
+   "fases": {
+    "antes": {
+     "estado": "FAIL",
+     "hallazgos_ok": 0,
+     "hallazgos_total": 1,
+     "fallos": [
+      "us-east-1: 0 planes de AWS Backup"
+     ]
+    },
+    "despues": {
+     "estado": "PASS",
+     "hallazgos_ok": 1,
+     "hallazgos_total": 1,
+     "fallos": []
+    }
+   }
+  }
+ ]
+}

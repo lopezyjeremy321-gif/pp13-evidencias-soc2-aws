@@ -1,0 +1,48 @@
+# Rol de SOLO LECTURA para el recolector de evidencias. Lo despliega EL CLIENTE en su cuenta (CloudFormation, una pila).
+# Permisos: políticas administradas de AWS SecurityAudit y ViewOnlyAccess. Nada de escritura.
+# Read-only role for the evidence collector. THE CLIENT deploys it in their own account (one CloudFormation stack).
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Rol de solo lectura para recolectar evidencias SOC 2 / Read-only role to collect SOC 2 evidence
+Parameters:
+  CuentaAuditor:
+    Type: String
+    Description: ID de la cuenta AWS desde la que se asume el rol (la del contratista o la de la firma)
+    AllowedPattern: "^[0-9]{12}$"
+  IdExterno:
+    Type: String
+    NoEcho: true
+    MinLength: 16
+    Description: ExternalId acordado por escrito (evita el problema del «confused deputy»)
+  DuracionSegundos:
+    Type: Number
+    Default: 3600
+    MinValue: 900
+    MaxValue: 3600
+Resources:
+  RolAuditor:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: auditor-soc2-lectura
+      MaxSessionDuration: !Ref DuracionSegundos
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub "arn:aws:iam::${CuentaAuditor}:root"
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId: !Ref IdExterno
+              Bool:
+                aws:MultiFactorAuthPresent: "true"
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/SecurityAudit
+        - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+      Tags:
+        - Key: proposito
+          Value: preparacion-soc2-solo-lectura
+Outputs:
+  ArnRol:
+    Value: !GetAtt RolAuditor.Arn
+    Description: Se entrega al contratista para el parámetro --rol del recolector

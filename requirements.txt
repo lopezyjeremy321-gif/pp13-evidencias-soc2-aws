@@ -1,0 +1,6 @@
+boto3>=1.35
+# Solo para el laboratorio simulado y las pruebas:
+moto[server,s3,iam,ec2,rds,cloudtrail,kms,guardduty,config,backup,sts,securityhub]>=5.1
+# Solo para verificar la página:
+playwright>=1.47
+axe-playwright-python>=0.1.4

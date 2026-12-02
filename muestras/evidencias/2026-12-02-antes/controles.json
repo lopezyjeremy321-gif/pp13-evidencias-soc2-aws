@@ -1,0 +1,647 @@
+{
+ "meta": {
+  "fecha": "2026-12-02T19:39:38+00:00",
+  "fase": "antes",
+  "cuenta": "123456789012",
+  "regiones": [
+   "us-east-1",
+   "us-west-2"
+  ],
+  "llamadas_api": 85,
+  "operaciones": [
+   "DescribeConfigurationRecorderStatus",
+   "DescribeDBInstances",
+   "DescribeHub",
+   "DescribeKey",
+   "DescribeSecurityGroups",
+   "DescribeTrails",
+   "GenerateCredentialReport",
+   "GetAccountPasswordPolicy",
+   "GetAccountSummary",
+   "GetBucketAcl",
+   "GetBucketEncryption",
+   "GetBucketPolicy",
+   "GetBucketVersioning",
+   "GetCallerIdentity",
+   "GetCredentialReport",
+   "GetEbsEncryptionByDefault",
+   "GetKeyRotationStatus",
+   "GetLoginProfile",
+   "GetPolicyVersion",
+   "GetPublicAccessBlock",
+   "ListAccessKeys",
+   "ListAttachedUserPolicies",
+   "ListBackupPlans",
+   "ListBuckets",
+   "ListDetectors",
+   "ListGroupsForUser",
+   "ListKeys",
+   "ListMFADevices",
+   "ListPolicies",
+   "ListUserPolicies",
+   "ListUsers"
+  ]
+ },
+ "controles": [
+  {
+   "id": "iam_root_mfa",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "El usuario root tiene MFA",
+    "en": "Root user has MFA"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "root",
+     "estado": "FAIL",
+     "detalle": "AccountMFAEnabled=0"
+    }
+   ]
+  },
+  {
+   "id": "iam_root_sin_claves",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "El usuario root no tiene claves de acceso",
+    "en": "Root user has no access keys"
+   },
+   "estado": "PASS",
+   "hallazgos": [
+    {
+     "recurso": "root",
+     "estado": "PASS",
+     "detalle": "AccountAccessKeysPresent=0"
+    }
+   ]
+  },
+  {
+   "id": "iam_politica_contrasenas",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Política de contraseñas fuerte (≥14, sin reutilizar 24)",
+    "en": "Strong password policy (≥14, 24 reuse prevention)"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "cuenta",
+     "estado": "FAIL",
+     "detalle": "Sin política de contraseñas"
+    }
+   ]
+  },
+  {
+   "id": "iam_consola_mfa",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Todo usuario con consola tiene MFA",
+    "en": "Every console user has MFA"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "ana.demo",
+     "estado": "FAIL",
+     "detalle": "Consola activa; dispositivos MFA: 0"
+    }
+   ]
+  },
+  {
+   "id": "iam_claves_rotadas_90d",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Claves de acceso activas de 90 días o menos",
+    "en": "Active access keys are 90 days old or less"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "ci-deploy/LJGC",
+     "estado": "FAIL",
+     "detalle": "Clave activa de 400 días"
+    }
+   ]
+  },
+  {
+   "id": "iam_sin_politicas_admin_total",
+   "tsc": [
+    "CC6.3"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Ninguna política propia adjunta concede «*» sobre «*»",
+    "en": "No attached custom policy grants “*” on “*”"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "AdminTodo",
+     "estado": "FAIL",
+     "detalle": "Permite «*» sobre «*»"
+    }
+   ]
+  },
+  {
+   "id": "iam_politicas_por_grupo",
+   "tsc": [
+    "CC6.3"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Los permisos se dan por grupo o rol, no al usuario",
+    "en": "Permissions go through groups or roles, not users"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "ana.demo",
+     "estado": "PASS",
+     "detalle": "0 políticas directas al usuario"
+    },
+    {
+     "recurso": "ci-deploy",
+     "estado": "FAIL",
+     "detalle": "1 políticas directas al usuario"
+    }
+   ]
+  },
+  {
+   "id": "s3_cuenta_bloqueo_publico",
+   "tsc": [
+    "CC6.1",
+    "CC6.6"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Bloqueo de acceso público de S3 en la cuenta",
+    "en": "Account-level S3 Block Public Access"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "cuenta",
+     "estado": "FAIL",
+     "detalle": "Bloqueo de acceso público de cuenta: ausente o parcial"
+    }
+   ]
+  },
+  {
+   "id": "s3_bucket_no_publico",
+   "tsc": [
+    "CC6.1",
+    "CC6.6"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "Ningún bucket es público",
+    "en": "No bucket is public"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "agenda-ceiba-adjuntos-demo",
+     "estado": "FAIL",
+     "detalle": "ACL READ para todos; política Allow con Principal «*»"
+    },
+    {
+     "recurso": "agenda-ceiba-registros-demo",
+     "estado": "PASS",
+     "detalle": "bloqueado por el bloqueo de acceso público"
+    }
+   ]
+  },
+  {
+   "id": "s3_cifrado_por_defecto",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Buckets con cifrado por defecto",
+    "en": "Buckets have default encryption"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "agenda-ceiba-adjuntos-demo",
+     "estado": "FAIL",
+     "detalle": "Sin cifrado por defecto configurado"
+    },
+    {
+     "recurso": "agenda-ceiba-registros-demo",
+     "estado": "PASS",
+     "detalle": "Cifrado por defecto aws:kms"
+    }
+   ]
+  },
+  {
+   "id": "s3_solo_tls",
+   "tsc": [
+    "CC6.7"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Buckets que rechazan peticiones sin TLS",
+    "en": "Buckets deny non-TLS requests"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "agenda-ceiba-adjuntos-demo",
+     "estado": "FAIL",
+     "detalle": "No exige TLS"
+    },
+    {
+     "recurso": "agenda-ceiba-registros-demo",
+     "estado": "PASS",
+     "detalle": "Deniega peticiones sin TLS"
+    }
+   ]
+  },
+  {
+   "id": "s3_versionado",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Buckets con versionado",
+    "en": "Buckets have versioning"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "agenda-ceiba-adjuntos-demo",
+     "estado": "FAIL",
+     "detalle": "Versionado: Desactivado"
+    },
+    {
+     "recurso": "agenda-ceiba-registros-demo",
+     "estado": "PASS",
+     "detalle": "Versionado: Enabled"
+    }
+   ]
+  },
+  {
+   "id": "ec2_sg_sin_puertos_admin_abiertos",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "SSH y RDP no están abiertos a Internet",
+    "en": "SSH and RDP are not open to the Internet"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/default",
+     "estado": "PASS",
+     "detalle": "Sin puertos de administración abiertos"
+    },
+    {
+     "recurso": "us-east-1/agenda-ceiba-admin",
+     "estado": "FAIL",
+     "detalle": "SSH/RDP abiertos a Internet"
+    },
+    {
+     "recurso": "us-east-1/agenda-ceiba-web",
+     "estado": "PASS",
+     "detalle": "Sin puertos de administración abiertos"
+    }
+   ]
+  },
+  {
+   "id": "ec2_sg_por_defecto_cerrado",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "El grupo de seguridad por defecto no tiene reglas",
+    "en": "Default security group has no rules"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/sg-e7fb5e81886c61941",
+     "estado": "FAIL",
+     "detalle": "2 reglas en el grupo por defecto"
+    },
+    {
+     "recurso": "us-west-2/sg-e1754cb75fee2c4b6",
+     "estado": "FAIL",
+     "detalle": "1 reglas en el grupo por defecto"
+    }
+   ]
+  },
+  {
+   "id": "ec2_ebs_cifrado_por_defecto",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Cifrado de EBS por defecto en cada región",
+    "en": "EBS encryption by default in every region"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1",
+     "estado": "FAIL",
+     "detalle": "Cifrado EBS por defecto"
+    },
+    {
+     "recurso": "us-west-2",
+     "estado": "FAIL",
+     "detalle": "Cifrado EBS por defecto"
+    }
+   ]
+  },
+  {
+   "id": "rds_cifrado",
+   "tsc": [
+    "CC6.1",
+    "C1.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "Bases de datos RDS cifradas",
+    "en": "RDS databases are encrypted"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/agenda-ceiba-db",
+     "estado": "FAIL",
+     "detalle": "StorageEncrypted=False"
+    }
+   ]
+  },
+  {
+   "id": "rds_no_publico",
+   "tsc": [
+    "CC6.6"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "Bases de datos RDS no accesibles desde Internet",
+    "en": "RDS databases are not publicly accessible"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/agenda-ceiba-db",
+     "estado": "FAIL",
+     "detalle": "PubliclyAccessible=True"
+    }
+   ]
+  },
+  {
+   "id": "rds_copias_7_dias",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Copias automáticas de RDS de 7 días o más",
+    "en": "RDS automated backups kept 7 days or more"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/agenda-ceiba-db",
+     "estado": "FAIL",
+     "detalle": "Retención 0 días"
+    }
+   ]
+  },
+  {
+   "id": "kms_rotacion",
+   "tsc": [
+    "CC6.1"
+   ],
+   "severidad": "baja",
+   "titulo": {
+    "es": "Claves KMS del cliente con rotación anual",
+    "en": "Customer KMS keys rotate yearly"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1/agenda-ceiba-app (demo)",
+     "estado": "FAIL",
+     "detalle": "Rotación anual: no"
+    }
+   ]
+  },
+  {
+   "id": "cloudtrail_multirregion",
+   "tsc": [
+    "CC7.2",
+    "CC8.1"
+   ],
+   "severidad": "crítica",
+   "titulo": {
+    "es": "CloudTrail multirregión registrando",
+    "en": "Multi-region CloudTrail is logging"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "cuenta",
+     "estado": "FAIL",
+     "detalle": "Rastros multirregión registrando: ninguno"
+    }
+   ]
+  },
+  {
+   "id": "cloudtrail_validacion_archivos",
+   "tsc": [
+    "CC7.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Validación de integridad de los registros de CloudTrail",
+    "en": "CloudTrail log file validation"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "cuenta",
+     "estado": "FAIL",
+     "detalle": "Sin rastros de CloudTrail"
+    }
+   ]
+  },
+  {
+   "id": "guardduty_activo",
+   "tsc": [
+    "CC7.2"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "GuardDuty activo en cada región",
+    "en": "GuardDuty enabled in every region"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1",
+     "estado": "FAIL",
+     "detalle": "0 detectores"
+    },
+    {
+     "recurso": "us-west-2",
+     "estado": "FAIL",
+     "detalle": "0 detectores"
+    }
+   ]
+  },
+  {
+   "id": "config_grabando",
+   "tsc": [
+    "CC7.1",
+    "CC8.1"
+   ],
+   "severidad": "alta",
+   "titulo": {
+    "es": "AWS Config grabando en cada región",
+    "en": "AWS Config recording in every region"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1",
+     "estado": "FAIL",
+     "detalle": "0 grabadores"
+    },
+    {
+     "recurso": "us-west-2",
+     "estado": "FAIL",
+     "detalle": "0 grabadores"
+    }
+   ]
+  },
+  {
+   "id": "securityhub_activo",
+   "tsc": [
+    "CC7.1"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Security Hub activo en cada región",
+    "en": "Security Hub enabled in every region"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1",
+     "estado": "FAIL",
+     "detalle": "Cuenta no suscrita a Security Hub"
+    },
+    {
+     "recurso": "us-west-2",
+     "estado": "FAIL",
+     "detalle": "Cuenta no suscrita a Security Hub"
+    }
+   ]
+  },
+  {
+   "id": "backup_plan",
+   "tsc": [
+    "A1.2"
+   ],
+   "severidad": "media",
+   "titulo": {
+    "es": "Hay un plan de AWS Backup",
+    "en": "An AWS Backup plan exists"
+   },
+   "estado": "FAIL",
+   "hallazgos": [
+    {
+     "recurso": "us-east-1",
+     "estado": "FAIL",
+     "detalle": "0 planes de AWS Backup"
+    }
+   ]
+  }
+ ],
+ "recursos_publicos_no_intencionados": [
+  {
+   "tipo": "s3",
+   "recurso": "agenda-ceiba-adjuntos-demo",
+   "detalle": "ACL READ para todos; política Allow con Principal «*»"
+  },
+  {
+   "tipo": "security-group",
+   "recurso": "us-east-1/agenda-ceiba-admin",
+   "detalle": "entrada desde 0.0.0.0/0"
+  },
+  {
+   "tipo": "rds",
+   "recurso": "us-east-1/agenda-ceiba-db",
+   "detalle": "PubliclyAccessible=true"
+  }
+ ],
+ "recursos_publicos_intencionales": [
+  "us-east-1/agenda-ceiba-web"
+ ],
+ "tsc": {
+  "CC6.1": {
+   "es": "Acceso lógico: identidades, cifrado y protección de la infraestructura",
+   "en": "Logical access: identities, encryption and infrastructure protection"
+  },
+  "CC6.3": {
+   "es": "Autorización según funciones y mínimo privilegio",
+   "en": "Role-based authorization and least privilege"
+  },
+  "CC6.6": {
+   "es": "Protección del perímetro frente a amenazas externas",
+   "en": "Boundary protection against external threats"
+  },
+  "CC6.7": {
+   "es": "Protección de datos en tránsito",
+   "en": "Data protection in transit"
+  },
+  "CC7.1": {
+   "es": "Detección de cambios de configuración y vulnerabilidades",
+   "en": "Detection of configuration changes and vulnerabilities"
+  },
+  "CC7.2": {
+   "es": "Monitoreo de eventos y anomalías",
+   "en": "Monitoring of events and anomalies"
+  },
+  "CC8.1": {
+   "es": "Gestión de cambios (registro de cambios de configuración)",
+   "en": "Change management (configuration change record)"
+  },
+  "A1.2": {
+   "es": "Copias de seguridad y recuperación",
+   "en": "Backup and recovery"
+  },
+  "C1.1": {
+   "es": "Confidencialidad: datos cifrados en reposo",
+   "en": "Confidentiality: data encrypted at rest"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+# Evidencias antes · 2026-12-02T19:39:38+00:00
+
+- Cuenta 123456789012, regiones us-east-1, us-west-2
+- Controles aprobados: 1/25
+- Recursos públicos no intencionados: 3
+- Llamadas a la API (todas de lectura): 85
+
+- [FAIL] iam_root_mfa (CC6.1): El usuario root tiene MFA
+- [PASS] iam_root_sin_claves (CC6.1): El usuario root no tiene claves de acceso
+- [FAIL] iam_politica_contrasenas (CC6.1): Política de contraseñas fuerte (≥14, sin reutilizar 24)
+- [FAIL] iam_consola_mfa (CC6.1): Todo usuario con consola tiene MFA
+- [FAIL] iam_claves_rotadas_90d (CC6.1): Claves de acceso activas de 90 días o menos
+- [FAIL] iam_sin_politicas_admin_total (CC6.3): Ninguna política propia adjunta concede «*» sobre «*»
+- [FAIL] iam_politicas_por_grupo (CC6.3): Los permisos se dan por grupo o rol, no al usuario
+- [FAIL] s3_cuenta_bloqueo_publico (CC6.1, CC6.6): Bloqueo de acceso público de S3 en la cuenta
+- [FAIL] s3_bucket_no_publico (CC6.1, CC6.6): Ningún bucket es público
+- [FAIL] s3_cifrado_por_defecto (CC6.1, C1.1): Buckets con cifrado por defecto
+- [FAIL] s3_solo_tls (CC6.7): Buckets que rechazan peticiones sin TLS
+- [FAIL] s3_versionado (A1.2): Buckets con versionado
+- [FAIL] ec2_sg_sin_puertos_admin_abiertos (CC6.6): SSH y RDP no están abiertos a Internet
+- [FAIL] ec2_sg_por_defecto_cerrado (CC6.6): El grupo de seguridad por defecto no tiene reglas
+- [FAIL] ec2_ebs_cifrado_por_defecto (CC6.1, C1.1): Cifrado de EBS por defecto en cada región
+- [FAIL] rds_cifrado (CC6.1, C1.1): Bases de datos RDS cifradas
+- [FAIL] rds_no_publico (CC6.6): Bases de datos RDS no accesibles desde Internet
+- [FAIL] rds_copias_7_dias (A1.2): Copias automáticas de RDS de 7 días o más
+- [FAIL] kms_rotacion (CC6.1): Claves KMS del cliente con rotación anual
+- [FAIL] cloudtrail_multirregion (CC7.2, CC8.1): CloudTrail multirregión registrando
+- [FAIL] cloudtrail_validacion_archivos (CC7.2): Validación de integridad de los registros de CloudTrail
+- [FAIL] guardduty_activo (CC7.2): GuardDuty activo en cada región
+- [FAIL] config_grabando (CC7.1, CC8.1): AWS Config grabando en cada región
+- [FAIL] securityhub_activo (CC7.1): Security Hub activo en cada región
+- [FAIL] backup_plan (A1.2): Hay un plan de AWS Backup

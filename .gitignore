@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+site/.vercel/
+.env
+.env*
+.pytest_cache/
+verificacion/*.log
+clientes/
+
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+.venv-prowler/
+verificacion/prowler/*/config
+!verificacion/tofu-apply.log

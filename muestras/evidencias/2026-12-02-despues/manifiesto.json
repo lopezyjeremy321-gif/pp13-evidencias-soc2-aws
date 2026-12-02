@@ -1,0 +1,15 @@
+{
+ "controles.json": "8b3de896862efac00add22f7dcd6a6d14f28d7ba3f510fbaf7025a90fd4b9fac",
+ "crudo/cloudtrail-rastros.json": "1f855fc5c0136e81cbae1c3d1e965792ebd99098d42e36da1f4c5d40c0cc732b",
+ "crudo/ec2-grupos-seguridad.json": "d89eca354d2676fc155f3815bb09c9d4841652246b0deeb55ce0cffaffc670c9",
+ "crudo/iam-resumen-cuenta.json": "77465c3f570568bef11a26bd2651b556c2578836140522db399f04d3c17786b3",
+ "crudo/iam-usuarios.json": "f139c55ac71a9b0794d06929a118689e2ad1fd7b9ed13b6ca577e7f46207cfca",
+ "crudo/rds-instancias.json": "965b3041a4dbcd6b146ad252bcac9d14721b78906871a4d0d2447e8d6a30c346",
+ "crudo/s3-buckets.json": "efa1e548e1512432473c32a73679565cc961e950d002d8cc0fbd237616aab958",
+ "export-plataforma.csv": "5aeb4c0c6add0cd47cf397aa316a59791ccd7125806492ec9a4e1af74d4dcdb2",
+ "informe-en.html": "db9b35ca089f96e4b8613f85f81103c2bdb67cacabd9f3e87907703c42610e02",
+ "informe-es.html": "20508cb4b35b5efa310152ebd97d7230b5b1a814a5e54b224394315c4f782b1f",
+ "informe.css": "7fef4804050e61c008487295aaffaf8c92070b2ae054318d0690f9326e46d489",
+ "resumen.md": "e54cae5cc4af9d04fae7c96ba890cb6a1b0811cb3a363ccc1d7e63ede6d8297a",
+ "revision-accesos.csv": "0ed81082fa57258dc821b0552b74944d6019057ebdaf3c8038fdd7781870521d"
+}

@@ -1,0 +1,861 @@
+module.linea_base.aws_kms_key.app: Preparing import... [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.data.aws_vpc.principal: Reading...
+module.linea_base.aws_kms_key.app: Refreshing state... [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.data.aws_caller_identity.yo: Reading...
+module.linea_base.data.aws_region.principal: Reading...
+module.linea_base.data.aws_region.principal: Read complete after 0s [id=us-east-1]
+module.linea_base.data.aws_caller_identity.yo: Read complete after 0s [id=123456789012]
+module.linea_base.data.aws_vpc.principal: Read complete after 0s [id=vpc-bbcbb0af15e4558ef]
+module.linea_base.aws_security_group.admin: Preparing import... [id=sg-78e3579db9a42cf6c]
+module.linea_base.aws_security_group.admin: Refreshing state... [id=sg-78e3579db9a42cf6c]
+module.linea_base.data.aws_vpc.secundaria: Reading...
+module.linea_base.data.aws_region.secundaria: Reading...
+module.linea_base.data.aws_region.secundaria: Read complete after 0s [id=us-west-2]
+module.linea_base.data.aws_vpc.secundaria: Read complete after 0s [id=vpc-f5d13a592a5d68365]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place (current -> planned)
+
+OpenTofu will perform the following actions:
+
+  # module.linea_base.aws_backup_plan.diario will be created
+  + resource "aws_backup_plan" "diario" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + name     = "agenda-ceiba-diario"
+      + tags_all = (known after apply)
+      + version  = (known after apply)
+
+      + rule {
+          + completion_window            = 180
+          + enable_continuous_backup     = false
+          + rule_name                    = "diario-35-dias"
+          + schedule                     = "cron(0 7 * * ? *)"
+          + schedule_expression_timezone = "Etc/UTC"
+          + start_window                 = 60
+          + target_vault_name            = "agenda-ceiba-boveda"
+
+          + lifecycle {
+              + delete_after                              = 35
+              + opt_in_to_archive_for_supported_resources = (known after apply)
+            }
+        }
+    }
+
+  # module.linea_base.aws_backup_vault.principal will be created
+  + resource "aws_backup_vault" "principal" {
+      + arn             = (known after apply)
+      + force_destroy   = false
+      + id              = (known after apply)
+      + kms_key_arn     = (known after apply)
+      + name            = "agenda-ceiba-boveda"
+      + recovery_points = (known after apply)
+      + tags_all        = (known after apply)
+    }
+
+  # module.linea_base.aws_config_configuration_recorder.principal will be created
+  + resource "aws_config_configuration_recorder" "principal" {
+      + id       = (known after apply)
+      + name     = "agenda-ceiba-grabador"
+      + role_arn = (known after apply)
+
+      + recording_group {
+          + all_supported                 = true
+          + include_global_resource_types = true
+
+          + exclusion_by_resource_types (known after apply)
+
+          + recording_strategy (known after apply)
+        }
+
+      + recording_mode (known after apply)
+    }
+
+  # module.linea_base.aws_config_configuration_recorder.secundaria will be created
+  + resource "aws_config_configuration_recorder" "secundaria" {
+      + id       = (known after apply)
+      + name     = "agenda-ceiba-grabador"
+      + role_arn = (known after apply)
+
+      + recording_group {
+          + all_supported                 = true
+          + include_global_resource_types = false
+
+          + exclusion_by_resource_types (known after apply)
+
+          + recording_strategy (known after apply)
+        }
+
+      + recording_mode (known after apply)
+    }
+
+  # module.linea_base.aws_config_configuration_recorder_status.principal will be created
+  + resource "aws_config_configuration_recorder_status" "principal" {
+      + id         = (known after apply)
+      + is_enabled = true
+      + name       = "agenda-ceiba-grabador"
+    }
+
+  # module.linea_base.aws_config_configuration_recorder_status.secundaria will be created
+  + resource "aws_config_configuration_recorder_status" "secundaria" {
+      + id         = (known after apply)
+      + is_enabled = true
+      + name       = "agenda-ceiba-grabador"
+    }
+
+  # module.linea_base.aws_config_delivery_channel.principal will be created
+  + resource "aws_config_delivery_channel" "principal" {
+      + id             = (known after apply)
+      + name           = "agenda-ceiba-canal"
+      + s3_bucket_name = (known after apply)
+    }
+
+  # module.linea_base.aws_config_delivery_channel.secundaria will be created
+  + resource "aws_config_delivery_channel" "secundaria" {
+      + id             = (known after apply)
+      + name           = "agenda-ceiba-canal"
+      + s3_bucket_name = (known after apply)
+    }
+
+  # module.linea_base.aws_db_snapshot.origen will be created
+  + resource "aws_db_snapshot" "origen" {
+      + allocated_storage             = (known after apply)
+      + availability_zone             = (known after apply)
+      + db_instance_identifier        = "agenda-ceiba-db"
+      + db_snapshot_arn               = (known after apply)
+      + db_snapshot_identifier        = "agenda-ceiba-db-antes-de-cifrar"
+      + encrypted                     = (known after apply)
+      + engine                        = (known after apply)
+      + engine_version                = (known after apply)
+      + id                            = (known after apply)
+      + iops                          = (known after apply)
+      + kms_key_id                    = (known after apply)
+      + license_model                 = (known after apply)
+      + option_group_name             = (known after apply)
+      + port                          = (known after apply)
+      + snapshot_type                 = (known after apply)
+      + source_db_snapshot_identifier = (known after apply)
+      + source_region                 = (known after apply)
+      + status                        = (known after apply)
+      + storage_type                  = (known after apply)
+      + tags_all                      = (known after apply)
+      + vpc_id                        = (known after apply)
+    }
+
+  # module.linea_base.aws_db_snapshot_copy.cifrada will be created
+  + resource "aws_db_snapshot_copy" "cifrada" {
+      + allocated_storage             = (known after apply)
+      + availability_zone             = (known after apply)
+      + db_snapshot_arn               = (known after apply)
+      + encrypted                     = (known after apply)
+      + engine                        = (known after apply)
+      + engine_version                = (known after apply)
+      + id                            = (known after apply)
+      + iops                          = (known after apply)
+      + kms_key_id                    = (known after apply)
+      + license_model                 = (known after apply)
+      + option_group_name             = (known after apply)
+      + port                          = (known after apply)
+      + snapshot_type                 = (known after apply)
+      + source_db_snapshot_identifier = (known after apply)
+      + source_region                 = (known after apply)
+      + storage_type                  = (known after apply)
+      + tags_all                      = (known after apply)
+      + target_db_snapshot_identifier = "agenda-ceiba-db-cifrada"
+      + vpc_id                        = (known after apply)
+    }
+
+  # module.linea_base.aws_default_security_group.principal will be created
+  + resource "aws_default_security_group" "principal" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = (known after apply)
+      + vpc_id                 = "vpc-bbcbb0af15e4558ef"
+    }
+
+  # module.linea_base.aws_default_security_group.secundaria will be created
+  + resource "aws_default_security_group" "secundaria" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags_all               = (known after apply)
+      + vpc_id                 = "vpc-f5d13a592a5d68365"
+    }
+
+  # module.linea_base.aws_ebs_encryption_by_default.principal will be created
+  + resource "aws_ebs_encryption_by_default" "principal" {
+      + enabled = true
+      + id      = (known after apply)
+    }
+
+  # module.linea_base.aws_ebs_encryption_by_default.secundaria will be created
+  + resource "aws_ebs_encryption_by_default" "secundaria" {
+      + enabled = true
+      + id      = (known after apply)
+    }
+
+  # module.linea_base.aws_guardduty_detector.principal will be created
+  + resource "aws_guardduty_detector" "principal" {
+      + account_id                   = (known after apply)
+      + arn                          = (known after apply)
+      + enable                       = true
+      + finding_publishing_frequency = (known after apply)
+      + id                           = (known after apply)
+      + tags                         = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+      + tags_all                     = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+
+      + datasources (known after apply)
+    }
+
+  # module.linea_base.aws_guardduty_detector.secundaria will be created
+  + resource "aws_guardduty_detector" "secundaria" {
+      + account_id                   = (known after apply)
+      + arn                          = (known after apply)
+      + enable                       = true
+      + finding_publishing_frequency = (known after apply)
+      + id                           = (known after apply)
+      + tags                         = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+      + tags_all                     = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+
+      + datasources (known after apply)
+    }
+
+  # module.linea_base.aws_iam_account_password_policy.fuerte will be created
+  + resource "aws_iam_account_password_policy" "fuerte" {
+      + allow_users_to_change_password = true
+      + expire_passwords               = (known after apply)
+      + hard_expiry                    = (known after apply)
+      + id                             = (known after apply)
+      + max_password_age               = 90
+      + minimum_password_length        = 14
+      + password_reuse_prevention      = 24
+      + require_lowercase_characters   = true
+      + require_numbers                = true
+      + require_symbols                = true
+      + require_uppercase_characters   = true
+    }
+
+  # module.linea_base.aws_iam_group.desarrolladores will be created
+  + resource "aws_iam_group" "desarrolladores" {
+      + arn       = (known after apply)
+      + id        = (known after apply)
+      + name      = "agenda-ceiba-desarrolladores"
+      + path      = "/"
+      + unique_id = (known after apply)
+    }
+
+  # module.linea_base.aws_iam_group_membership.desarrolladores will be created
+  + resource "aws_iam_group_membership" "desarrolladores" {
+      + group = "agenda-ceiba-desarrolladores"
+      + id    = (known after apply)
+      + name  = "agenda-ceiba-desarrolladores"
+      + users = [
+          + "ana.demo",
+        ]
+    }
+
+  # module.linea_base.aws_iam_group_policy_attachment.lectura will be created
+  + resource "aws_iam_group_policy_attachment" "lectura" {
+      + group      = "agenda-ceiba-desarrolladores"
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    }
+
+  # module.linea_base.aws_iam_group_policy_attachment.mfa will be created
+  + resource "aws_iam_group_policy_attachment" "mfa" {
+      + group      = "agenda-ceiba-desarrolladores"
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+    }
+
+  # module.linea_base.aws_iam_openid_connect_provider.github will be created
+  + resource "aws_iam_openid_connect_provider" "github" {
+      + arn             = (known after apply)
+      + client_id_list  = [
+          + "sts.amazonaws.com",
+        ]
+      + id              = (known after apply)
+      + tags_all        = (known after apply)
+      + thumbprint_list = [
+          + "6938fd4d98bab03faadb97b34396831e3780aea1",
+        ]
+      + url             = "https://token.actions.githubusercontent.com"
+    }
+
+  # module.linea_base.aws_iam_policy.exigir_mfa will be created
+  + resource "aws_iam_policy" "exigir_mfa" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + id               = (known after apply)
+      + name             = "agenda-ceiba-exigir-mfa"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Condition = {
+                          + BoolIfExists = {
+                              + "aws:MultiFactorAuthPresent" = "false"
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + NotAction = [
+                          + "iam:CreateVirtualMFADevice",
+                          + "iam:EnableMFADevice",
+                          + "iam:ListMFADevices",
+                          + "iam:GetUser",
+                          + "iam:ChangePassword",
+                          + "sts:GetSessionToken",
+                        ]
+                      + Resource  = "*"
+                      + Sid       = "DenegarTodoSinMFA"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + policy_id        = (known after apply)
+      + tags_all         = (known after apply)
+    }
+
+  # module.linea_base.aws_iam_role.backup will be created
+  + resource "aws_iam_role" "backup" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "backup.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "agenda-ceiba-backup"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.linea_base.aws_iam_role.config will be created
+  + resource "aws_iam_role" "config" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "config.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "agenda-ceiba-config"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.linea_base.aws_iam_role.despliegue will be created
+  + resource "aws_iam_role" "despliegue" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "agenda-ceiba-despliegue-oidc"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.linea_base.aws_iam_role_policy.despliegue will be created
+  + resource "aws_iam_role_policy" "despliegue" {
+      + id          = (known after apply)
+      + name        = "desplegar-sitio"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:PutObject",
+                          + "s3:DeleteObject",
+                          + "s3:ListBucket",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:s3:::agenda-ceiba-adjuntos-demo",
+                          + "arn:aws:s3:::agenda-ceiba-adjuntos-demo/*",
+                        ]
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
+
+  # module.linea_base.aws_iam_role_policy_attachment.backup will be created
+  + resource "aws_iam_role_policy_attachment" "backup" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup"
+      + role       = "agenda-ceiba-backup"
+    }
+
+  # module.linea_base.aws_iam_role_policy_attachment.config will be created
+  + resource "aws_iam_role_policy_attachment" "config" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+      + role       = "agenda-ceiba-config"
+    }
+
+  # module.linea_base.aws_kms_key.app will be updated in-place
+  # (imported from "ca48ac1b-77a1-4b5e-9088-beb7a6a60719")
+  ~ resource "aws_kms_key" "app" {
+        arn                                = "arn:aws:kms:us-east-1:123456789012:key/ca48ac1b-77a1-4b5e-9088-beb7a6a60719"
+      + bypass_policy_lockout_safety_check = false
+        customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+        description                        = "agenda-ceiba-app (demo)"
+      ~ enable_key_rotation                = false -> true
+        id                                 = "ca48ac1b-77a1-4b5e-9088-beb7a6a60719"
+        is_enabled                         = true
+        key_id                             = "ca48ac1b-77a1-4b5e-9088-beb7a6a60719"
+        multi_region                       = false
+        policy                             = jsonencode(
+            {
+                Id        = "key-default-1"
+                Statement = [
+                    {
+                        Action    = "kms:*"
+                        Effect    = "Allow"
+                        Principal = {
+                            AWS = "arn:aws:iam::123456789012:root"
+                        }
+                        Resource  = "*"
+                        Sid       = "Enable IAM User Permissions"
+                    },
+                ]
+                Version   = "2012-10-17"
+            }
+        )
+        rotation_period_in_days            = 0
+        tags                               = {}
+        tags_all                           = {}
+    }
+
+  # module.linea_base.aws_kms_key.datos will be created
+  + resource "aws_kms_key" "datos" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "agenda-ceiba-datos"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = (known after apply)
+      + policy                             = (known after apply)
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+      + tags_all                           = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+    }
+
+  # module.linea_base.aws_s3_bucket.registros will be created
+  + resource "aws_s3_bucket" "registros" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "agenda-ceiba-registros-auditoria-123456789012"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+      + tags_all                    = {
+          + "gestionado" = "opentofu"
+          + "proposito"  = "preparacion-soc2"
+          + "proyecto"   = "agenda-ceiba"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.linea_base.aws_s3_bucket_acl.datos will be created
+  + resource "aws_s3_bucket_acl" "datos" {
+      + acl    = "private"
+      + bucket = "agenda-ceiba-adjuntos-demo"
+      + id     = (known after apply)
+
+      + access_control_policy (known after apply)
+    }
+
+  # module.linea_base.aws_s3_bucket_policy.datos will be created
+  + resource "aws_s3_bucket_policy" "datos" {
+      + bucket = "agenda-ceiba-adjuntos-demo"
+      + id     = (known after apply)
+      + policy = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "s3:*"
+                      + Condition = {
+                          + Bool = {
+                              + "aws:SecureTransport" = "false"
+                            }
+                        }
+                      + Effect    = "Deny"
+                      + Principal = "*"
+                      + Resource  = [
+                          + "arn:aws:s3:::agenda-ceiba-adjuntos-demo",
+                          + "arn:aws:s3:::agenda-ceiba-adjuntos-demo/*",
+                        ]
+                      + Sid       = "SoloTLS"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+    }
+
+  # module.linea_base.aws_s3_bucket_policy.registros will be created
+  + resource "aws_s3_bucket_policy" "registros" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+    }
+
+  # module.linea_base.aws_s3_bucket_public_access_block.datos will be created
+  + resource "aws_s3_bucket_public_access_block" "datos" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = "agenda-ceiba-adjuntos-demo"
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.linea_base.aws_s3_bucket_public_access_block.registros will be created
+  + resource "aws_s3_bucket_public_access_block" "registros" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.linea_base.aws_s3_bucket_server_side_encryption_configuration.datos will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "datos" {
+      + bucket = "agenda-ceiba-adjuntos-demo"
+      + id     = (known after apply)
+
+      + rule {
+          + bucket_key_enabled = true
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "aws:kms"
+            }
+        }
+    }
+
+  # module.linea_base.aws_s3_bucket_server_side_encryption_configuration.registros will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "registros" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm = "AES256"
+            }
+        }
+    }
+
+  # module.linea_base.aws_s3_bucket_versioning.datos will be created
+  + resource "aws_s3_bucket_versioning" "datos" {
+      + bucket = "agenda-ceiba-adjuntos-demo"
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.linea_base.aws_s3_bucket_versioning.registros will be created
+  + resource "aws_s3_bucket_versioning" "registros" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.linea_base.aws_security_group.admin will be updated in-place
+  # (imported from "sg-78e3579db9a42cf6c")
+  ~ resource "aws_security_group" "admin" {
+        arn                    = "arn:aws:ec2:us-east-1:123456789012:security-group/sg-78e3579db9a42cf6c"
+        description            = "Acceso admin (demo)"
+        egress                 = [
+            {
+                cidr_blocks      = [
+                    "0.0.0.0/0",
+                ]
+                description      = ""
+                from_port        = 0
+                ipv6_cidr_blocks = []
+                prefix_list_ids  = []
+                protocol         = "-1"
+                security_groups  = []
+                self             = false
+                to_port          = 0
+            },
+        ]
+        id                     = "sg-78e3579db9a42cf6c"
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = ""
+              - from_port        = 22
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 22
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = ""
+              - from_port        = 3389
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3389
+            },
+          + {
+              + cidr_blocks      = [
+                  + "10.20.0.0/16",
+                ]
+              + description      = "SSH solo desde la VPN"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+        ]
+        name                   = "agenda-ceiba-admin"
+        owner_id               = "123456789012"
+      + revoke_rules_on_delete = false
+        tags                   = {}
+        tags_all               = {}
+        vpc_id                 = "vpc-bbcbb0af15e4558ef"
+    }
+
+Plan: 2 to import, 40 to add, 2 to change, 0 to destroy.
+module.linea_base.aws_kms_key.app: Importing... [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.aws_kms_key.app: Import complete [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.aws_security_group.admin: Importing... [id=sg-78e3579db9a42cf6c]
+module.linea_base.aws_security_group.admin: Import complete [id=sg-78e3579db9a42cf6c]
+module.linea_base.aws_ebs_encryption_by_default.secundaria: Creating...
+module.linea_base.aws_guardduty_detector.secundaria: Creating...
+module.linea_base.aws_default_security_group.secundaria: Creating...
+module.linea_base.aws_ebs_encryption_by_default.secundaria: Creation complete after 0s [id=terraform-20261202194201601300000001]
+module.linea_base.aws_guardduty_detector.secundaria: Creation complete after 0s [id=3cd37c84aa4ed304e79ff20d7796a78e]
+module.linea_base.aws_default_security_group.secundaria: Creation complete after 0s [id=sg-e1754cb75fee2c4b6]
+module.linea_base.aws_ebs_encryption_by_default.principal: Creating...
+module.linea_base.aws_iam_openid_connect_provider.github: Creating...
+module.linea_base.aws_iam_group.desarrolladores: Creating...
+module.linea_base.aws_s3_bucket_versioning.datos: Creating...
+module.linea_base.aws_iam_account_password_policy.fuerte: Creating...
+module.linea_base.aws_kms_key.datos: Creating...
+module.linea_base.aws_iam_role.config: Creating...
+module.linea_base.aws_guardduty_detector.principal: Creating...
+module.linea_base.aws_iam_role.backup: Creating...
+module.linea_base.aws_kms_key.app: Modifying... [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.aws_ebs_encryption_by_default.principal: Creation complete after 0s [id=terraform-20261202194201710900000001]
+module.linea_base.aws_db_snapshot.origen: Creating...
+module.linea_base.aws_iam_account_password_policy.fuerte: Creation complete after 0s [id=iam-account-password-policy]
+module.linea_base.aws_s3_bucket_acl.datos: Creating...
+module.linea_base.aws_iam_openid_connect_provider.github: Creation complete after 0s [id=arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com]
+module.linea_base.aws_s3_bucket_public_access_block.datos: Creating...
+module.linea_base.aws_guardduty_detector.principal: Creation complete after 0s [id=29f252eacb5f1fd973ec2b42ca3baf9d]
+module.linea_base.aws_iam_policy.exigir_mfa: Creating...
+module.linea_base.aws_iam_group.desarrolladores: Creation complete after 0s [id=agenda-ceiba-desarrolladores]
+module.linea_base.aws_default_security_group.principal: Creating...
+module.linea_base.aws_iam_role.config: Creation complete after 0s [id=agenda-ceiba-config]
+module.linea_base.aws_iam_role.backup: Creation complete after 0s [id=agenda-ceiba-backup]
+module.linea_base.aws_security_group.admin: Modifying... [id=sg-78e3579db9a42cf6c]
+module.linea_base.aws_iam_role.despliegue: Creating...
+module.linea_base.aws_s3_bucket_acl.datos: Creation complete after 0s [id=agenda-ceiba-adjuntos-demo,private]
+module.linea_base.aws_iam_group_policy_attachment.lectura: Creating...
+module.linea_base.aws_s3_bucket_public_access_block.datos: Creation complete after 0s [id=agenda-ceiba-adjuntos-demo]
+module.linea_base.aws_iam_group_membership.desarrolladores: Creating...
+module.linea_base.aws_iam_policy.exigir_mfa: Creation complete after 0s [id=arn:aws:iam::123456789012:policy/agenda-ceiba-exigir-mfa]
+module.linea_base.aws_config_configuration_recorder.principal: Creating...
+module.linea_base.aws_iam_group_policy_attachment.lectura: Creation complete after 0s [id=agenda-ceiba-desarrolladores-20261202194201908600000002]
+module.linea_base.aws_config_configuration_recorder.secundaria: Creating...
+module.linea_base.aws_iam_group_membership.desarrolladores: Creation complete after 0s [id=agenda-ceiba-desarrolladores]
+module.linea_base.aws_iam_role_policy_attachment.config: Creating...
+module.linea_base.aws_config_configuration_recorder.principal: Creation complete after 0s [id=agenda-ceiba-grabador]
+module.linea_base.aws_iam_role_policy_attachment.backup: Creating...
+module.linea_base.aws_security_group.admin: Modifications complete after 0s [id=sg-78e3579db9a42cf6c]
+module.linea_base.aws_iam_role.despliegue: Creation complete after 0s [id=agenda-ceiba-despliegue-oidc]
+module.linea_base.aws_s3_bucket_policy.datos: Creating...
+module.linea_base.aws_s3_bucket.registros: Creating...
+module.linea_base.aws_config_configuration_recorder.secundaria: Creation complete after 0s [id=agenda-ceiba-grabador]
+module.linea_base.aws_iam_group_policy_attachment.mfa: Creating...
+module.linea_base.aws_iam_role_policy_attachment.config: Creation complete after 0s [id=agenda-ceiba-config-20261202194201971900000003]
+module.linea_base.aws_iam_role_policy.despliegue: Creating...
+module.linea_base.aws_iam_role_policy_attachment.backup: Creation complete after 0s [id=agenda-ceiba-backup-20261202194201985000000004]
+module.linea_base.aws_default_security_group.principal: Creation complete after 0s [id=sg-e7fb5e81886c61941]
+module.linea_base.aws_iam_group_policy_attachment.mfa: Creation complete after 0s [id=agenda-ceiba-desarrolladores-20261202194202023800000005]
+module.linea_base.aws_s3_bucket_policy.datos: Creation complete after 0s [id=agenda-ceiba-adjuntos-demo]
+module.linea_base.aws_iam_role_policy.despliegue: Creation complete after 0s [id=agenda-ceiba-despliegue-oidc:desplegar-sitio]
+module.linea_base.aws_s3_bucket.registros: Creation complete after 0s [id=agenda-ceiba-registros-auditoria-123456789012]
+module.linea_base.aws_s3_bucket_public_access_block.registros: Creating...
+module.linea_base.aws_s3_bucket_versioning.registros: Creating...
+module.linea_base.aws_s3_bucket_server_side_encryption_configuration.registros: Creating...
+module.linea_base.aws_s3_bucket_public_access_block.registros: Creation complete after 0s [id=agenda-ceiba-registros-auditoria-123456789012]
+module.linea_base.aws_s3_bucket_policy.registros: Creating...
+module.linea_base.aws_s3_bucket_server_side_encryption_configuration.registros: Creation complete after 0s [id=agenda-ceiba-registros-auditoria-123456789012]
+module.linea_base.aws_s3_bucket_policy.registros: Creation complete after 0s [id=agenda-ceiba-registros-auditoria-123456789012]
+module.linea_base.aws_config_delivery_channel.secundaria: Creating...
+module.linea_base.aws_config_delivery_channel.principal: Creating...
+module.linea_base.aws_config_delivery_channel.secundaria: Creation complete after 0s [id=agenda-ceiba-canal]
+module.linea_base.aws_config_configuration_recorder_status.secundaria: Creating...
+module.linea_base.aws_config_delivery_channel.principal: Creation complete after 0s [id=agenda-ceiba-canal]
+module.linea_base.aws_config_configuration_recorder_status.principal: Creating...
+module.linea_base.aws_config_configuration_recorder_status.secundaria: Creation complete after 0s [id=agenda-ceiba-grabador]
+module.linea_base.aws_config_configuration_recorder_status.principal: Creation complete after 0s [id=agenda-ceiba-grabador]
+module.linea_base.aws_s3_bucket_versioning.datos: Creation complete after 1s [id=agenda-ceiba-adjuntos-demo]
+module.linea_base.aws_s3_bucket_versioning.registros: Creation complete after 1s [id=agenda-ceiba-registros-auditoria-123456789012]
+module.linea_base.aws_kms_key.app: Modifications complete after 4s [id=ca48ac1b-77a1-4b5e-9088-beb7a6a60719]
+module.linea_base.aws_kms_key.datos: Creation complete after 8s [id=ece97f82-5630-4efc-8a7b-5766015f69b9]
+module.linea_base.aws_s3_bucket_server_side_encryption_configuration.datos: Creating...
+module.linea_base.aws_backup_vault.principal: Creating...
+module.linea_base.aws_backup_vault.principal: Creation complete after 0s [id=agenda-ceiba-boveda]
+module.linea_base.aws_backup_plan.diario: Creating...
+module.linea_base.aws_s3_bucket_server_side_encryption_configuration.datos: Creation complete after 0s [id=agenda-ceiba-adjuntos-demo]
+module.linea_base.aws_backup_plan.diario: Creation complete after 0s [id=3b0794d1-eba3-4838-8383-7fc7c5679147]
+module.linea_base.aws_db_snapshot.origen: Still creating... [10s elapsed]
+module.linea_base.aws_db_snapshot.origen: Still creating... [20s elapsed]
+module.linea_base.aws_db_snapshot.origen: Still creating... [30s elapsed]
+module.linea_base.aws_db_snapshot.origen: Creation complete after 30s [id=agenda-ceiba-db-antes-de-cifrar]
+module.linea_base.aws_db_snapshot_copy.cifrada: Creating...
+module.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [10s elapsed]
+module.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [20s elapsed]
+module.linea_base.aws_db_snapshot_copy.cifrada: Still creating... [30s elapsed]
+module.linea_base.aws_db_snapshot_copy.cifrada: Creation complete after 30s [id=agenda-ceiba-db-cifrada]
+
+Apply complete! Resources: 2 imported, 40 added, 2 changed, 0 destroyed.

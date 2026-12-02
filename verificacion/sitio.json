@@ -1,0 +1,110 @@
+{
+ "axe": {
+  "/soc2-evidence/ light": [],
+  "/es/evidencias-soc2/ light": [],
+  "/soc2-evidence/ dark": [],
+  "/es/evidencias-soc2/ dark": []
+ },
+ "movil_sin_scroll_horizontal /soc2-evidence/": true,
+ "movil_sin_scroll_horizontal /es/evidencias-soc2/": true,
+ "explorador": {
+  "antes todos": {
+   "pagina": {
+    "ok": "1/25",
+    "pct": "4 %",
+    "hall": "8/37 (22 %)",
+    "items": 25,
+    "mal": 24
+   },
+   "python": {
+    "ok": 1,
+    "total": 25,
+    "pct": 4,
+    "hallazgos_ok": 8,
+    "hallazgos_total": 37,
+    "pct_hallazgos": 22
+   }
+  },
+  "despues todos": {
+   "pagina": {
+    "ok": "24/25",
+    "pct": "96 %",
+    "hall": "39/40 (98 %)",
+    "items": 25,
+    "mal": 1
+   },
+   "python": {
+    "ok": 24,
+    "total": 25,
+    "pct": 96,
+    "hallazgos_ok": 39,
+    "hallazgos_total": 40,
+    "pct_hallazgos": 98
+   }
+  },
+  "antes CC7.2": {
+   "pagina": {
+    "ok": "0/3",
+    "pct": "0 %",
+    "hall": "0/4 (0 %)",
+    "items": 3,
+    "mal": 3
+   },
+   "python": {
+    "ok": 0,
+    "total": 3,
+    "pct": 0,
+    "hallazgos_ok": 0,
+    "hallazgos_total": 4,
+    "pct_hallazgos": 0
+   }
+  },
+  "despues A1.2": {
+   "pagina": {
+    "ok": "3/3",
+    "pct": "100 %",
+    "hall": "5/5 (100 %)",
+    "items": 3,
+    "mal": 0
+   },
+   "python": {
+    "ok": 3,
+    "total": 3,
+    "pct": 100,
+    "hallazgos_ok": 5,
+    "hallazgos_total": 5,
+    "pct_hallazgos": 100
+   }
+  },
+  "despues CC6.1": {
+   "pagina": {
+    "ok": "10/11",
+    "pct": "91 %",
+    "hall": "16/17 (94 %)",
+    "items": 11,
+    "mal": 1
+   },
+   "python": {
+    "ok": 10,
+    "total": 11,
+    "pct": 91,
+    "hallazgos_ok": 16,
+    "hallazgos_total": 17,
+    "pct_hallazgos": 94
+   }
+  }
+ },
+ "baldosas": 25,
+ "archivos": {
+  "/muestras/despues/informe-en.html": true,
+  "/muestras/antes/informe-es.html": true,
+  "/muestras/despues/export-plataforma.csv": true,
+  "/muestras/despues/revision-accesos.csv": true,
+  "/muestras/despues/manifiesto.json": true,
+  "/iac/rol-auditor.yaml": true,
+  "/politicas/es/01-control-de-acceso.md": true,
+  "/politicas/en/05-encryption-and-network.md": true
+ },
+ "errores_js": [],
+ "axe_total": 0
+}

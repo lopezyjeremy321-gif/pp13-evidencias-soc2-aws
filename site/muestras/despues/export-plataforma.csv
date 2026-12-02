@@ -1,0 +1,41 @@
+control_id,control,tsc,status,resource,detail,evidence_file,collected_at
+iam_root_mfa,Root user has MFA,CC6.1,FAIL,root,AccountMFAEnabled=0,controles.json,2026-12-02T19:39:38+00:00
+iam_root_sin_claves,Root user has no access keys,CC6.1,PASS,root,AccountAccessKeysPresent=0,controles.json,2026-12-02T19:39:38+00:00
+iam_politica_contrasenas,"Strong password policy (≥14, 24 reuse prevention)",CC6.1,PASS,cuenta,"Longitud mínima 14, reutilización 24",controles.json,2026-12-02T19:39:38+00:00
+iam_consola_mfa,Every console user has MFA,CC6.1,PASS,ana.demo,Consola activa; dispositivos MFA: 1,controles.json,2026-12-02T19:39:38+00:00
+iam_claves_rotadas_90d,Active access keys are 90 days old or less,CC6.1,PASS,cuenta,Sin claves de acceso activas,controles.json,2026-12-02T19:39:38+00:00
+iam_sin_politicas_admin_total,No attached custom policy grants “*” on “*”,CC6.3,PASS,agenda-ceiba-exigir-mfa,Alcance acotado,controles.json,2026-12-02T19:39:38+00:00
+iam_politicas_por_grupo,"Permissions go through groups or roles, not users",CC6.3,PASS,ana.demo,0 políticas directas al usuario,controles.json,2026-12-02T19:39:38+00:00
+s3_cuenta_bloqueo_publico,Account-level S3 Block Public Access,CC6.1 CC6.6,PASS,cuenta,Bloqueo de acceso público de cuenta: completo,controles.json,2026-12-02T19:39:38+00:00
+s3_bucket_no_publico,No bucket is public,CC6.1 CC6.6,PASS,agenda-ceiba-adjuntos-demo,bloqueado por el bloqueo de acceso público,controles.json,2026-12-02T19:39:38+00:00
+s3_bucket_no_publico,No bucket is public,CC6.1 CC6.6,PASS,agenda-ceiba-registros-demo,bloqueado por el bloqueo de acceso público,controles.json,2026-12-02T19:39:38+00:00
+s3_bucket_no_publico,No bucket is public,CC6.1 CC6.6,PASS,agenda-ceiba-registros-auditoria-123456789012,bloqueado por el bloqueo de acceso público,controles.json,2026-12-02T19:39:38+00:00
+s3_cifrado_por_defecto,Buckets have default encryption,CC6.1 C1.1,PASS,agenda-ceiba-adjuntos-demo,Cifrado por defecto aws:kms,controles.json,2026-12-02T19:39:38+00:00
+s3_cifrado_por_defecto,Buckets have default encryption,CC6.1 C1.1,PASS,agenda-ceiba-registros-demo,Cifrado por defecto aws:kms,controles.json,2026-12-02T19:39:38+00:00
+s3_cifrado_por_defecto,Buckets have default encryption,CC6.1 C1.1,PASS,agenda-ceiba-registros-auditoria-123456789012,Cifrado por defecto AES256,controles.json,2026-12-02T19:39:38+00:00
+s3_solo_tls,Buckets deny non-TLS requests,CC6.7,PASS,agenda-ceiba-adjuntos-demo,Deniega peticiones sin TLS,controles.json,2026-12-02T19:39:38+00:00
+s3_solo_tls,Buckets deny non-TLS requests,CC6.7,PASS,agenda-ceiba-registros-demo,Deniega peticiones sin TLS,controles.json,2026-12-02T19:39:38+00:00
+s3_solo_tls,Buckets deny non-TLS requests,CC6.7,PASS,agenda-ceiba-registros-auditoria-123456789012,Deniega peticiones sin TLS,controles.json,2026-12-02T19:39:38+00:00
+s3_versionado,Buckets have versioning,A1.2,PASS,agenda-ceiba-adjuntos-demo,Versionado: Enabled,controles.json,2026-12-02T19:39:38+00:00
+s3_versionado,Buckets have versioning,A1.2,PASS,agenda-ceiba-registros-demo,Versionado: Enabled,controles.json,2026-12-02T19:39:38+00:00
+s3_versionado,Buckets have versioning,A1.2,PASS,agenda-ceiba-registros-auditoria-123456789012,Versionado: Enabled,controles.json,2026-12-02T19:39:38+00:00
+ec2_sg_sin_puertos_admin_abiertos,SSH and RDP are not open to the Internet,CC6.6,PASS,us-east-1/agenda-ceiba-admin,Sin puertos de administración abiertos,controles.json,2026-12-02T19:39:38+00:00
+ec2_sg_sin_puertos_admin_abiertos,SSH and RDP are not open to the Internet,CC6.6,PASS,us-east-1/agenda-ceiba-web,Sin puertos de administración abiertos,controles.json,2026-12-02T19:39:38+00:00
+ec2_sg_por_defecto_cerrado,Default security group has no rules,CC6.6,PASS,us-east-1/sg-e7fb5e81886c61941,0 reglas en el grupo por defecto,controles.json,2026-12-02T19:39:38+00:00
+ec2_sg_por_defecto_cerrado,Default security group has no rules,CC6.6,PASS,us-west-2/sg-e1754cb75fee2c4b6,0 reglas en el grupo por defecto,controles.json,2026-12-02T19:39:38+00:00
+ec2_ebs_cifrado_por_defecto,EBS encryption by default in every region,CC6.1 C1.1,PASS,us-east-1,Cifrado EBS por defecto,controles.json,2026-12-02T19:39:38+00:00
+ec2_ebs_cifrado_por_defecto,EBS encryption by default in every region,CC6.1 C1.1,PASS,us-west-2,Cifrado EBS por defecto,controles.json,2026-12-02T19:39:38+00:00
+rds_cifrado,RDS databases are encrypted,CC6.1 C1.1,PASS,us-east-1/agenda-ceiba-db-cifrada,StorageEncrypted=True,controles.json,2026-12-02T19:39:38+00:00
+rds_no_publico,RDS databases are not publicly accessible,CC6.6,PASS,us-east-1/agenda-ceiba-db-cifrada,PubliclyAccessible=False,controles.json,2026-12-02T19:39:38+00:00
+rds_copias_7_dias,RDS automated backups kept 7 days or more,A1.2,PASS,us-east-1/agenda-ceiba-db-cifrada,Retención 7 días,controles.json,2026-12-02T19:39:38+00:00
+kms_rotacion,Customer KMS keys rotate yearly,CC6.1,PASS,us-east-1/agenda-ceiba-app (demo),Rotación anual: sí,controles.json,2026-12-02T19:39:38+00:00
+kms_rotacion,Customer KMS keys rotate yearly,CC6.1,PASS,us-east-1/agenda-ceiba-datos,Rotación anual: sí,controles.json,2026-12-02T19:39:38+00:00
+cloudtrail_multirregion,Multi-region CloudTrail is logging,CC7.2 CC8.1,PASS,cuenta,Rastros multirregión registrando: agenda-ceiba-rastro,controles.json,2026-12-02T19:39:38+00:00
+cloudtrail_validacion_archivos,CloudTrail log file validation,CC7.2,PASS,agenda-ceiba-rastro,Validación de integridad de registros,controles.json,2026-12-02T19:39:38+00:00
+guardduty_activo,GuardDuty enabled in every region,CC7.2,PASS,us-east-1,1 detectores,controles.json,2026-12-02T19:39:38+00:00
+guardduty_activo,GuardDuty enabled in every region,CC7.2,PASS,us-west-2,1 detectores,controles.json,2026-12-02T19:39:38+00:00
+config_grabando,AWS Config recording in every region,CC7.1 CC8.1,PASS,us-east-1,1 grabadores,controles.json,2026-12-02T19:39:38+00:00
+config_grabando,AWS Config recording in every region,CC7.1 CC8.1,PASS,us-west-2,1 grabadores,controles.json,2026-12-02T19:39:38+00:00
+securityhub_activo,Security Hub enabled in every region,CC7.1,PASS,us-east-1,Security Hub activo,controles.json,2026-12-02T19:39:38+00:00
+securityhub_activo,Security Hub enabled in every region,CC7.1,PASS,us-west-2,Security Hub activo,controles.json,2026-12-02T19:39:38+00:00
+backup_plan,An AWS Backup plan exists,A1.2,PASS,us-east-1,1 planes de AWS Backup,controles.json,2026-12-02T19:39:38+00:00

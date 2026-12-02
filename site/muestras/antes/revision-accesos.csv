@@ -1,0 +1,3 @@
+usuario,creado,grupos,politicas_directas,consola,mfa,clave1_activa,clave1_rotada,ultimo_acceso_consola,decision_mantener_o_quitar,aprobado_por,fecha_aprobacion
+ana.demo,2026-12-02,,,true,false,false,N/A,no_information,,,
+ci-deploy,2026-12-02,,AdminTodo,false,false,true,2025-10-28T19:39:38+00:00,not_supported,,,

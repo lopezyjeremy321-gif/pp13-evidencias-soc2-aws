@@ -1,0 +1,32 @@
+# Ejecución semanal del recolector contra la cuenta del cliente, SIN claves largas (OIDC).
+# Va en docs/ci/ porque el token de publicación no tiene el permiso «workflow»: para activarlo, copiar a
+# .github/workflows/ en el repositorio PRIVADO del cliente (las evidencias no se publican nunca en un repo público).
+# Requisitos en la cuenta del cliente: proveedor OIDC de GitHub y un rol con SecurityAudit + ViewOnlyAccess cuya
+# relación de confianza solo acepte este repositorio y la rama main.
+name: evidencias-semanales
+on:
+  schedule:
+    - cron: "0 11 * * 1"   # lunes 07:00 en RD (UTC-4)
+  workflow_dispatch: {}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.ROL_AUDITOR_ARN }}
+          aws-region: us-east-1
+      - run: python -m evidencias.recolector --firma "${{ vars.NOMBRE_FIRMA }}" --fase semanal --salida salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-${{ github.run_id }}
+          path: salida/
+          retention-days: 400

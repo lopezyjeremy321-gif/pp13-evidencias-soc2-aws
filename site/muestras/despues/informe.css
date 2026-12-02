@@ -1,0 +1,4 @@
+body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#14211c;background:#fff}main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border:1px solid #c9d3cf;padding:6px;text-align:left;vertical-align:top}
+tr.fail td:nth-child(5),tr.error td:nth-child(5){color:#9b1c13;font-weight:700}tr.pass td:nth-child(5){color:#0f5d3a;font-weight:700}
+.marca{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
