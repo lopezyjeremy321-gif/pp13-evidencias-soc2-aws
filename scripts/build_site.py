@@ -200,3 +200,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import seo  # SEO: og/twitter/JSON-LD que falten (scripts/seo.py)
+    print("SEO completado en", seo.completar(ROOT), "páginas")
