@@ -1,0 +1,106 @@
+{
+  "/": [
+    {
+      "q": "Does the SOC 2 evidence collector make any changes to my client's AWS account?",
+      "a": "No, the collector is read-only: its boto3 session blocks any non-read call in code (Get/List/Describe only). The client deploys a role with the AWS-managed SecurityAudit and ViewOnlyAccess policies, an ExternalId and MFA required."
+    },
+    {
+      "q": "Which AWS controls does it check for the SOC 2 Trust Services Criteria?",
+      "a": "25 checks mapped to criteria such as CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 and A1.2, across IAM, S3, security groups, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub and AWS Backup."
+    },
+    {
+      "q": "What does the evidence folder include for the audit?",
+      "a": "Results per control, raw API data, a quarterly access review CSV for the owner to sign, a CSV to upload as evidence to Vanta or Drata, a report under your firm's brand and a SHA-256 manifest."
+    },
+    {
+      "q": "Does it integrate natively with Vanta or Drata?",
+      "a": "No. The CSV export is a generic file to upload as evidence, not a native Vanta or Drata integration."
+    },
+    {
+      "q": "Will you issue the SOC 2 report or sell directly to my clients?",
+      "a": "No. I work as a subcontractor for CPA firms and vCISO consultancies, at a rate agreed with the firm and under its brand. Only the CPA firm issues the SOC 2 report, and I don't sell to your clients directly."
+    },
+    {
+      "q": "Has it been tested on a real AWS account?",
+      "a": "Not yet: everything ran against moto, a simulated AWS, where passing controls went from 4% to 96%. A real account will show things the simulation can't, such as costs, latency and organization-level settings."
+    }
+  ],
+  "/soc2-evidence/": [
+    {
+      "q": "Does the SOC 2 evidence collector make any changes to my client's AWS account?",
+      "a": "No, the collector is read-only: its boto3 session blocks any non-read call in code (Get/List/Describe only). The client deploys a role with the AWS-managed SecurityAudit and ViewOnlyAccess policies, an ExternalId and MFA required."
+    },
+    {
+      "q": "Which AWS controls does it check for the SOC 2 Trust Services Criteria?",
+      "a": "25 checks mapped to criteria such as CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 and A1.2, across IAM, S3, security groups, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub and AWS Backup."
+    },
+    {
+      "q": "What does the evidence folder include for the audit?",
+      "a": "Results per control, raw API data, a quarterly access review CSV for the owner to sign, a CSV to upload as evidence to Vanta or Drata, a report under your firm's brand and a SHA-256 manifest."
+    },
+    {
+      "q": "Does it integrate natively with Vanta or Drata?",
+      "a": "No. The CSV export is a generic file to upload as evidence, not a native Vanta or Drata integration."
+    },
+    {
+      "q": "Will you issue the SOC 2 report or sell directly to my clients?",
+      "a": "No. I work as a subcontractor for CPA firms and vCISO consultancies, at a rate agreed with the firm and under its brand. Only the CPA firm issues the SOC 2 report, and I don't sell to your clients directly."
+    },
+    {
+      "q": "Has it been tested on a real AWS account?",
+      "a": "Not yet: everything ran against moto, a simulated AWS, where passing controls went from 4% to 96%. A real account will show things the simulation can't, such as costs, latency and organization-level settings."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿El recolector de evidencias SOC 2 hace cambios en la cuenta de AWS de mi cliente?",
+      "a": "No, el recolector es de solo lectura: su sesión boto3 bloquea en el código cualquier llamada que no sea de lectura (solo Get/List/Describe). El cliente despliega un rol con las políticas SecurityAudit y ViewOnlyAccess de AWS, ExternalId y MFA obligatoria."
+    },
+    {
+      "q": "¿Qué controles de AWS revisa para los Trust Services Criteria de SOC 2?",
+      "a": "25 controles mapeados a criterios como CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 y A1.2, sobre IAM, S3, grupos de seguridad, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub y AWS Backup."
+    },
+    {
+      "q": "¿Qué incluye la carpeta de evidencias para la auditoría?",
+      "a": "Resultado por control, datos crudos de la API, un CSV de revisión trimestral de accesos para que el dueño lo firme, un CSV para subir como evidencia a Vanta o Drata, un informe con la marca de la firma y un manifiesto SHA-256."
+    },
+    {
+      "q": "¿Se integra de forma nativa con Vanta o Drata?",
+      "a": "No. La exportación CSV es un archivo genérico para subir como evidencia, no una integración nativa con Vanta o Drata."
+    },
+    {
+      "q": "¿Usted emite el informe SOC 2 o le vende directamente a mis clientes?",
+      "a": "No. Trabajo como subcontratista de firmas CPA y consultoras vCISO, con una tarifa acordada con la firma y con su marca. Solo la firma CPA emite el informe SOC 2, y no le vendo directamente a sus clientes."
+    },
+    {
+      "q": "¿Se ha probado en una cuenta real de AWS?",
+      "a": "Todavía no: todo corrió contra moto, un AWS simulado, donde los controles que pasan subieron del 4 % al 96 %. Una cuenta real mostrará cosas que la simulación no puede, como costos, latencia y ajustes de la organización."
+    }
+  ],
+  "/es/evidencias-soc2/": [
+    {
+      "q": "¿El recolector de evidencias SOC 2 hace cambios en la cuenta de AWS de mi cliente?",
+      "a": "No, el recolector es de solo lectura: su sesión boto3 bloquea en el código cualquier llamada que no sea de lectura (solo Get/List/Describe). El cliente despliega un rol con las políticas SecurityAudit y ViewOnlyAccess de AWS, ExternalId y MFA obligatoria."
+    },
+    {
+      "q": "¿Qué controles de AWS revisa para los Trust Services Criteria de SOC 2?",
+      "a": "25 controles mapeados a criterios como CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 y A1.2, sobre IAM, S3, grupos de seguridad, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub y AWS Backup."
+    },
+    {
+      "q": "¿Qué incluye la carpeta de evidencias para la auditoría?",
+      "a": "Resultado por control, datos crudos de la API, un CSV de revisión trimestral de accesos para que el dueño lo firme, un CSV para subir como evidencia a Vanta o Drata, un informe con la marca de la firma y un manifiesto SHA-256."
+    },
+    {
+      "q": "¿Se integra de forma nativa con Vanta o Drata?",
+      "a": "No. La exportación CSV es un archivo genérico para subir como evidencia, no una integración nativa con Vanta o Drata."
+    },
+    {
+      "q": "¿Usted emite el informe SOC 2 o le vende directamente a mis clientes?",
+      "a": "No. Trabajo como subcontratista de firmas CPA y consultoras vCISO, con una tarifa acordada con la firma y con su marca. Solo la firma CPA emite el informe SOC 2, y no le vendo directamente a sus clientes."
+    },
+    {
+      "q": "¿Se ha probado en una cuenta real de AWS?",
+      "a": "Todavía no: todo corrió contra moto, un AWS simulado, donde los controles que pasan subieron del 4 % al 96 %. Una cuenta real mostrará cosas que la simulación no puede, como costos, latencia y ajustes de la organización."
+    }
+  ]
+}
