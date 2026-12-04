@@ -43,9 +43,9 @@ def prowler_txt(lang):
 T = {
     "en": {"path": "/soc2-evidence/", "other": "/es/evidencias-soc2/", "ol": "Español", "title": "SOC 2 evidence collector for AWS · read-only",
            "desc": f"Read-only collector that checks {LAB['controles_comprobados']} AWS controls mapped to SOC 2 Trust Services Criteria, hardens with OpenTofu and writes a dated evidence folder. Tested on a simulated account.",
-           "skip": "Skip to content", "tag": "P13 · SOC 2 evidence on AWS", "kick": "Technical case for CPA firms and vCISO consultancies",
-           "h1": "Your client's AWS evidence, collected read-only and mapped to the Trust Services Criteria",
-           "hero": "A collector that never writes, hardening as reviewable code, and an evidence folder your firm can put its name on. Built and measured on a simulated AWS account with deliberately broken settings.",
+           "skip": "Skip to content", "tag": "SOC 2 evidence on AWS",
+           "h1": "SOC 2 evidence collection for AWS, read-only and mapped to the Trust Services Criteria",
+           "hero": "A technical case for CPA firms and vCISO consultancies: a collector that never writes, hardening as reviewable code, and an evidence folder your firm can put its name on. Built and measured on a simulated AWS account with deliberately broken settings.",
            "m": ["controls checked", "seeded failures detected", "controls passing before → after", "unintended public resources before → after"],
            "sim": "Simulated account (moto). No real AWS account was used.",
            "tiles_h": "Every control, before and after", "antes": "before", "despues": "after", "pasa": "PASS", "falla": "FAIL",
@@ -79,9 +79,9 @@ T = {
            "foot": "Jeremy López · Jeiperd Solutions · Dominican Republic (UTC-4) · Readiness work only: it does not issue SOC 2 reports"},
     "es": {"path": "/es/evidencias-soc2/", "other": "/soc2-evidence/", "ol": "English", "title": "Recolector de evidencias SOC 2 en AWS · solo lectura",
            "desc": f"Recolector de solo lectura que comprueba {LAB['controles_comprobados']} controles de AWS mapeados a los Trust Services Criteria de SOC 2, endurece con OpenTofu y genera una carpeta de evidencias fechada. Probado en una cuenta simulada.",
-           "skip": "Saltar al contenido", "tag": "P13 · Evidencias SOC 2 en AWS", "kick": "Caso técnico para firmas CPA y consultoras vCISO",
-           "h1": "Las evidencias de AWS de su cliente, recogidas en solo lectura y mapeadas a los Trust Services Criteria",
-           "hero": "Un recolector que nunca escribe, un endurecimiento como código revisable y una carpeta de evidencias que su firma puede firmar con su marca. Construido y medido en una cuenta AWS simulada con configuraciones rotas a propósito.",
+           "skip": "Saltar al contenido", "tag": "Evidencias SOC 2 en AWS",
+           "h1": "Recolección de evidencias SOC 2 en AWS, en solo lectura y mapeadas a los Trust Services Criteria",
+           "hero": "Un caso técnico para firmas CPA y consultoras vCISO: un recolector que nunca escribe, un endurecimiento como código revisable y una carpeta de evidencias que su firma puede firmar con su marca. Construido y medido en una cuenta AWS simulada con configuraciones rotas a propósito.",
            "m": ["controles comprobados", "fallos sembrados detectados", "controles aprobados antes → después", "recursos públicos no intencionados antes → después"],
            "sim": "Cuenta simulada (moto). No se usó ninguna cuenta AWS real.",
            "tiles_h": "Cada control, antes y después", "antes": "antes", "despues": "después", "pasa": "PASA", "falla": "FALLA",
@@ -150,10 +150,10 @@ def page(lang):
     return head(lang, t) + f"""
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><p class="kick">{t["kick"]}</p><h1>{E(t["h1"])}</h1><p class="lead-h">{E(t["hero"])}</p>
+<div class="hero"><h1>{E(t["h1"])}</h1><p class="lead-h">{E(t["hero"])}</p>
 <dl class="metricas">{metricas}</dl><p class="sim">{E(t["sim"])}</p>{tiles(lang, t)}</div></header>
 <main id="main" class="wrap">
-<section aria-labelledby="h-who"><h2 id="h-who">{t["who_h"]}</h2><p class="lead">{E(t["who"])}</p><p><a class="cta" href="{N12}{"/es/preparacion-soc2/" if es else "/soc2-readiness/"}">{t["cta"]}</a></p></section>
+<section aria-labelledby="h-who"><h2 id="h-who">{t["who_h"]}</h2><p class="lead">{E(t["who"])}</p><p><a href="{N12}{"/es/preparacion-soc2/" if es else "/soc2-readiness/"}">{t["cta"]}</a></p></section>
 <section aria-labelledby="h-sem"><h2 id="h-sem">{t["sem_h"]}</h2><p class="lead">{E(t["sem_p"])}</p>
 <div class="tabla"><table><caption>{E(t["sem_h"])}</caption><thead><tr>{"".join(f"<th scope=col>{x}</th>" for x in t["th"])}</tr></thead><tbody>{filas}</tbody></table></div>
 <h3>{t["buenas_h"]}</h3><ul>{buenas}</ul></section>

@@ -1,10 +1,10 @@
-# SOC 2 evidence collection for AWS: read-only tool
+# SOC 2 evidence on AWS for CPA firms
 
-> Read-only collector that checks 25 AWS controls mapped to SOC 2 Trust Services Criteria, hardens with OpenTofu and writes a dated evidence folder. Demo.
+> Read-only tool that checks 25 AWS controls mapped to SOC 2 criteria, hardens with OpenTofu and writes dated evidence. See how subcontracting works.
 
 ## Pages
-- [SOC 2 evidence collection for AWS: read-only tool](https://pp13-evidencias-soc2-aws.vercel.app/soc2-evidence/): Read-only collector that checks 25 AWS controls mapped to SOC 2 Trust Services Criteria, hardens with OpenTofu and writes a dated evidence folder. Demo.
-- [Recolector de evidencias SOC 2 para AWS, solo lectura](https://pp13-evidencias-soc2-aws.vercel.app/es/evidencias-soc2/): Herramienta de solo lectura que revisa 25 controles de AWS mapeados a los criterios de SOC 2, endurece con OpenTofu y genera evidencias fechadas. Demo.
+- [SOC 2 evidence on AWS for CPA firms | Jeiperd](https://pp13-evidencias-soc2-aws.vercel.app/soc2-evidence/): Read-only tool that checks 25 AWS controls mapped to SOC 2 criteria, hardens with OpenTofu and writes dated evidence. See how subcontracting works.
+- [Evidencias SOC 2 en AWS para firmas CPA | Jeiperd](https://pp13-evidencias-soc2-aws.vercel.app/es/evidencias-soc2/): Herramienta de solo lectura: revisa 25 controles de AWS mapeados a SOC 2, endurece con OpenTofu y genera evidencias fechadas. Vea cómo subcontratarla.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

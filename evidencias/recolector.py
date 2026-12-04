@@ -84,7 +84,7 @@ def informe_html(meta: dict, controles: list[dict], firma: str, lang: str = "es"
 <p>{"Cuenta" if es else "Account"} {E(meta["cuenta"])} · {"regiones" if es else "regions"} {E(", ".join(meta["regiones"]))} · {E(meta["fecha"])} · {"fase" if es else "phase"}: {E(meta["fase"])}</p>
 <p><strong>{ok}/{len(controles)}</strong> {"controles aprobados" if es else "controls passing"}. {"Recolectado con un rol de solo lectura; " if es else "Collected with a read-only role; "}{meta["llamadas_api"]} {"llamadas a la API, todas de lectura." if es else "API calls, all read-only."}</p>
 <p>{"Esto es evidencia técnica para la preparación. Solo la firma CPA emite el informe SOC 2 y decide qué evidencia acepta." if es else "This is technical evidence for readiness. Only the CPA firm issues the SOC 2 report and decides which evidence it accepts."}</p>
-<table><thead><tr><th>ID</th><th>{"Control" if es else "Control"}</th><th>TSC</th><th>{"Severidad" if es else "Severity"}</th><th>{"Estado" if es else "Status"}</th><th>{"Hallazgos" if es else "Findings"}</th></tr></thead><tbody>{filas}</tbody></table>
+<table tabindex="0" aria-label="{"Controles" if es else "Controls"}"><thead><tr><th>ID</th><th>{"Control" if es else "Control"}</th><th>TSC</th><th>{"Severidad" if es else "Severity"}</th><th>{"Estado" if es else "Status"}</th><th>{"Hallazgos" if es else "Findings"}</th></tr></thead><tbody>{filas}</tbody></table>
 <p>{"Preparado por Jeremy López (contratista técnico)" if es else "Prepared by Jeremy López (technical subcontractor)"} {"para" if es else "for"} {E(firma)}.</p></main></body></html>"""
 
 

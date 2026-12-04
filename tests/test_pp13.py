@@ -39,7 +39,7 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-PARES = {"texto": ("#1b1f24", "#f6f3ea"), "apagado": ("#4c5260", "#ffffff"), "apagado papel": ("#4c5260", "#f6f3ea"), "enlace": ("#1d4e89", "#f6f3ea"),
+PARES = {"texto": ("#1b1f24", "#f4f5f7"), "apagado": ("#4c5260", "#ffffff"), "apagado papel": ("#4c5260", "#f4f5f7"), "enlace": ("#1d4e89", "#f4f5f7"),
          "enlace tarjeta": ("#1d4e89", "#ffffff"), "pasa": ("#17633f", "#ffffff"), "falla": ("#a5281b", "#ffffff"), "código": ("#1b1f24", "#ece7d8"),
          "héroe": ("#f2efe6", "#14213d"), "héroe apagado": ("#c4cad8", "#14213d"), "mostaza": ("#e9b949", "#14213d"), "botón": ("#14213d", "#e9b949"),
          "tile texto": ("#f2efe6", "#1b2b4d"), "tile tsc": ("#e9b949", "#1b2b4d"), "tile pasa": ("#7ee0a6", "#1b2b4d"), "tile falla": ("#ff9d90", "#1b2b4d"),
