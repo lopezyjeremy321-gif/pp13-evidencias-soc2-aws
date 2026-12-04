@@ -1,28 +1,204 @@
 {
   "/": [
     {
-      "q": "Does the SOC 2 evidence collector make any changes to my client's AWS account?",
-      "a": "No, the collector is read-only: its boto3 session blocks any non-read call in code (Get/List/Describe only). The client deploys a role with the AWS-managed SecurityAudit and ViewOnlyAccess policies, an ExternalId and MFA required."
+      "q": "What are the SOC 2 Trust Services Criteria?",
+      "a": "They are the AICPA criteria a SOC 2 examination is measured against, grouped into security, availability, processing integrity, confidentiality and privacy. Security, the common criteria labelled CC, is always in scope."
     },
     {
-      "q": "Which AWS controls does it check for the SOC 2 Trust Services Criteria?",
-      "a": "25 checks mapped to criteria such as CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 and A1.2, across IAM, S3, security groups, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub and AWS Backup."
+      "q": "What does SOC 2 criterion CC6.1 cover on AWS?",
+      "a": "CC6.1 is about logical access security. Here it is evidenced by root MFA and no root keys, a strong password policy, MFA for console users, key age, Block Public Access, private buckets, encryption by default and KMS rotation."
     },
     {
-      "q": "What does the evidence folder include for the audit?",
-      "a": "Results per control, raw API data, a quarterly access review CSV for the owner to sign, a CSV to upload as evidence to Vanta or Drata, a report under your firm's brand and a SHA-256 manifest."
+      "q": "What does CC6.6 mean for an AWS account?",
+      "a": "CC6.6 covers protection against threats from outside the system boundary. The collector checks that SSH and RDP are not open to the Internet, the default security group has no rules, and RDS databases and buckets are not public."
     },
     {
-      "q": "Does it integrate natively with Vanta or Drata?",
-      "a": "No. The CSV export is a generic file to upload as evidence, not a native Vanta or Drata integration."
+      "q": "Which AWS checks support SOC 2 criterion CC7.2?",
+      "a": "CC7.2 is about monitoring for anomalies and security events. The collector checks a multi-region CloudTrail that is logging, CloudTrail log file validation and GuardDuty enabled in every region."
     },
     {
-      "q": "Will you issue the SOC 2 report or sell directly to my clients?",
-      "a": "No. I work as a subcontractor for CPA firms and vCISO consultancies, at a rate agreed with the firm and under its brand. Only the CPA firm issues the SOC 2 report, and I don't sell to your clients directly."
+      "q": "What does availability criterion A1.2 check in this collector?",
+      "a": "A1.2 relates to backup and recovery. The collector checks S3 versioning, RDS automated backups kept 7 days or more, and that an AWS Backup plan exists."
     },
     {
-      "q": "Has it been tested on a real AWS account?",
-      "a": "Not yet: everything ran against moto, a simulated AWS, where passing controls went from 4% to 96%. A real account will show things the simulation can't, such as costs, latency and organization-level settings."
+      "q": "How is CC6.7 checked on S3 buckets?",
+      "a": "CC6.7 concerns protecting data in transit. The collector checks that every bucket denies requests not made over TLS."
+    },
+    {
+      "q": "Which AWS services provide evidence for CC7.1?",
+      "a": "AWS Config recording and Security Hub enabled in every region, which help detect configuration changes and known weaknesses."
+    },
+    {
+      "q": "Which controls map to CC8.1 and C1.1?",
+      "a": "CC8.1, change management, is supported by multi-region CloudTrail and AWS Config. C1.1, confidentiality, is supported by default encryption on S3, EBS and RDS."
+    },
+    {
+      "q": "What is the Agenda Ceiba (demo) lab account?",
+      "a": "A fictitious company simulated in moto with a fake account ID and two regions, us-east-1 and us-west-2, seeded with 18 misconfigurations and 3 good configurations."
+    },
+    {
+      "q": "What is moto and why was it used instead of a real AWS account?",
+      "a": "Moto is an open-source Python library (Apache-2.0) that simulates AWS APIs locally. It made detection and hardening measurable and repeatable without creating an AWS account."
+    },
+    {
+      "q": "How many of the seeded misconfigurations did the collector detect?",
+      "a": "All 18 seeded failures were detected, and the 3 good configurations raised no false positive."
+    },
+    {
+      "q": "Why seed good configurations into a SOC 2 test lab?",
+      "a": "To catch false positives: a private, encrypted, versioned TLS-only bucket, a web security group with 443 open on purpose and a root user without keys must not raise findings."
+    },
+    {
+      "q": "How does it treat a security group that is open to the Internet on purpose?",
+      "a": "A web group with port 443 open and tagged publico-intencional=si raised no finding, while SSH or RDP open to 0.0.0.0/0 is always a finding."
+    },
+    {
+      "q": "Why is the after score 96% and not 100%?",
+      "a": "Root MFA cannot be turned on through the API. That control stays failing until the account owner enables it in the console, on purpose."
+    },
+    {
+      "q": "How many controls passed before and after the hardening?",
+      "a": "1 of 25 before (4%) and 24 of 25 after (96%), on the simulated account."
+    },
+    {
+      "q": "How many unintended public resources were left after hardening?",
+      "a": "None: unintended public resources went from 3 to 0 in the lab, while the intentionally public web group stayed as tagged."
+    },
+    {
+      "q": "How did Prowler's SOC 2 scan compare on the same simulation?",
+      "a": "Prowler 5.53.0, run from its official Docker image with the soc2_aws framework, went from 11 PASS and 47 FAIL (19%) to 40 PASS and 33 FAIL (55%)."
+    },
+    {
+      "q": "Why does Prowler still show failures after the hardening?",
+      "a": "Prowler looks at more than these 25 controls. The 28 checks still failing, such as CloudWatch alarms, open network ACLs, S3 access logging and Object Lock, are the backlog for the next iteration, not hidden."
+    },
+    {
+      "q": "Why did Prowler first report thousands of snapshot findings in the lab?",
+      "a": "Moto's sample AMIs produced around 5,500 findings about snapshots that did not belong to the account. Turning off moto's default AMIs fixed the noise."
+    },
+    {
+      "q": "Why wasn't Steampipe used in this SOC 2 evidence project?",
+      "a": "It has no native Windows build, and its AWS plugin would need its own endpoint setup against moto. Prowler already provided the independent cross-check."
+    },
+    {
+      "q": "Which steps were applied with boto3 instead of OpenTofu in the lab?",
+      "a": "Four: account-level S3 Block Public Access, multi-region CloudTrail with validation, Security Hub in both regions, and restoring RDS from the encrypted copy, because the provider and moto don't get along. In a real account the IaC does them."
+    },
+    {
+      "q": "How much does the AWS lab cost to run?",
+      "a": "US$0, because it is simulated. The cost on a real account was not measured; services such as CloudTrail, GuardDuty, Config, Security Hub, KMS, AWS Backup and S3 storage are the ones that would generate charges."
+    },
+    {
+      "q": "How many AWS API calls does one evidence collection make?",
+      "a": "In the lab, 85 API calls per run, all of them read-only."
+    },
+    {
+      "q": "Which IAM problems were seeded in the simulated account?",
+      "a": "Root without MFA, no password policy, a console user without MFA, a 400-day-old access key, and a policy granting all actions on all resources attached directly to a user."
+    },
+    {
+      "q": "Which S3 misconfigurations were planted in the lab?",
+      "a": "A bucket made public through both its policy and its ACL, the same bucket without encryption, TLS-only policy or versioning, and no account-level Block Public Access."
+    },
+    {
+      "q": "Which network and database issues were seeded?",
+      "a": "A security group with SSH and RDP open to 0.0.0.0/0, a default security group with rules, EBS default encryption off in both regions, and an RDS database unencrypted, public and without automated backups."
+    },
+    {
+      "q": "Which logging and monitoring services were missing at the start?",
+      "a": "There was no CloudTrail, GuardDuty, AWS Config, Security Hub or AWS Backup plan, and a KMS key had no rotation."
+    },
+    {
+      "q": "Who is this AWS SOC 2 evidence case study for?",
+      "a": "Small CPA firms and vCISO consultancies preparing a client for a SOC 2 audit, who need hands-on AWS work done under their own brand."
+    },
+    {
+      "q": "What is a vCISO?",
+      "a": "A virtual or fractional CISO: an external security leader who works part-time for several companies, often guiding them through frameworks like SOC 2."
+    },
+    {
+      "q": "What does SOC 2 readiness mean?",
+      "a": "The preparation before the audit: finding gaps, fixing them and gathering evidence so the auditor can test the controls. It is not the audit itself."
+    },
+    {
+      "q": "Can I filter the sample evidence by SOC 2 criterion on the page?",
+      "a": "Yes. The evidence explorer filters by Trust Services Criterion and switches between before and after hardening, using the same files you can download."
+    },
+    {
+      "q": "Which sample files can I download from the case study?",
+      "a": "The branded after report, the before report, the CSV for Vanta or Drata upload, the quarterly access review CSV, the SHA-256 manifest, the read-only role template and five policy templates."
+    },
+    {
+      "q": "What is the difference between SOC 2 Type 1 and Type 2?",
+      "a": "A Type 1 report looks at whether controls are designed properly at a point in time; a Type 2 report also tests whether they operated effectively over a period."
+    },
+    {
+      "q": "Why does SOC 2 evidence need to be collected repeatedly over time?",
+      "a": "When an auditor tests controls over a period, dated evidence from several points shows the control kept working, not just that it was fixed once before the audit."
+    },
+    {
+      "q": "Why does MFA on the AWS root user matter for SOC 2?",
+      "a": "The root user has full control of the account, so a stolen root password without MFA is a total compromise. Good practice is root with hardware MFA, no access keys and no daily use."
+    },
+    {
+      "q": "Why should AWS access keys be rotated within 90 days?",
+      "a": "A long-lived key that leaks stays useful to an attacker until it changes. The collector flags active keys older than 90 days, and temporary roles via OIDC avoid long-lived keys altogether."
+    },
+    {
+      "q": "Why is an IAM policy that allows all actions on all resources a problem?",
+      "a": "It gives full admin power to whoever holds it, which breaks least privilege. The collector flags any attached custom policy granting all actions on all resources under CC6.3."
+    },
+    {
+      "q": "What is account-level S3 Block Public Access?",
+      "a": "A setting that overrides bucket policies and ACLs that would make data public, across every bucket in the account. It is one of the 25 controls."
+    },
+    {
+      "q": "Why should S3 buckets deny requests that don't use TLS?",
+      "a": "So data never travels unencrypted. A bucket policy that denies requests where secure transport is false enforces it for every client."
+    },
+    {
+      "q": "What does CloudTrail log file validation do?",
+      "a": "It creates signed digest files so you can later prove whether CloudTrail log files were changed or deleted after delivery."
+    },
+    {
+      "q": "Why check GuardDuty in every region, even unused ones?",
+      "a": "Attackers with stolen credentials can launch resources in regions you never use. The collector checks GuardDuty, Config, Security Hub and EBS encryption per region."
+    },
+    {
+      "q": "Does the case study use any real client's AWS data?",
+      "a": "No. Everything comes from the fictitious Agenda Ceiba lab on a fake account; no number comes from a real AWS account."
+    },
+    {
+      "q": "Who built the SOC 2 evidence collector case study?",
+      "a": "Jeremy López of Jeiperd Solutions, based in the Dominican Republic (UTC-4). The work is readiness only and does not issue SOC 2 reports."
+    },
+    {
+      "q": "Is the SOC 2 evidence collector open source?",
+      "a": "Yes, the repository is public on GitHub under the MIT license."
+    },
+    {
+      "q": "How was the case study page itself tested?",
+      "a": "13 of 13 automated tests pass, and the page had 0 axe accessibility violations in English and Spanish, in light and dark mode."
+    },
+    {
+      "q": "Did the hardening destroy any resources in the lab?",
+      "a": "No. The OpenTofu run imported 2 resources, added 40, changed 2 and destroyed 0, and a test requires that zero."
+    },
+    {
+      "q": "Why did the first plan try to destroy an imported KMS key?",
+      "a": "Moto doesn't return the key usage field, so the plan saw a difference and wanted to replace the key. Ignoring changes on those fields fixed it, because destroying a data key would be catastrophic."
+    },
+    {
+      "q": "Does passing these 25 AWS controls mean my client will pass SOC 2?",
+      "a": "No. They cover part of the technical AWS controls; SOC 2 also looks at policies, people, vendors and processes, and only the auditor decides whether controls are sufficient."
+    },
+    {
+      "q": "Does the collector work with Azure or Google Cloud?",
+      "a": "No. The collector, the hardening module and the read-only role are built for AWS only."
+    },
+    {
+      "q": "Has it been run against AWS Organizations with several accounts?",
+      "a": "No. The lab is a single simulated account, and organization-level settings are among the things the simulation cannot show."
     }
   ],
   "/soc2-evidence/": [
@@ -49,32 +225,384 @@
     {
       "q": "Has it been tested on a real AWS account?",
       "a": "Not yet: everything ran against moto, a simulated AWS, where passing controls went from 4% to 96%. A real account will show things the simulation can't, such as costs, latency and organization-level settings."
+    },
+    {
+      "q": "How does my client give the collector access to their AWS account?",
+      "a": "The client deploys one CloudFormation stack from rol-auditor.yaml, entering the auditor's 12-digit account ID, an ExternalId of at least 16 characters agreed in writing and a session length."
+    },
+    {
+      "q": "What is an ExternalId and why does the read-only role require it?",
+      "a": "It is a shared secret value the role checks when it is assumed, which prevents the confused deputy problem, where a third party tricks a contractor into using its access on the wrong account."
+    },
+    {
+      "q": "How long does a session with the auditor role last?",
+      "a": "Between 15 and 60 minutes; the template defaults to the maximum of 3,600 seconds."
+    },
+    {
+      "q": "What happens if the collector's code tries to make a write call?",
+      "a": "The call is blocked in code with an error before it reaches AWS: only read-style operations such as Get, List, Describe, Head, Lookup, Search and BatchGet pass, and a test checks it."
+    },
+    {
+      "q": "What command runs the evidence collector against a real account?",
+      "a": "python -m evidencias.recolector --perfil client-auditor --firma \"Firm name\" --salida out/ , using the AWS profile that assumes the client's read-only role."
+    },
+    {
+      "q": "How do I put my firm's name on the SOC 2 evidence report?",
+      "a": "Pass the firm's name with the --firma option; the HTML report is generated under that brand."
+    },
+    {
+      "q": "In which languages is the evidence report generated?",
+      "a": "English and Spanish: each run produces both versions of the report."
+    },
+    {
+      "q": "What is the SHA-256 manifest in the evidence folder for?",
+      "a": "It lists the SHA-256 hash of every file in the folder, so anyone can later check that no evidence file was changed after collection."
+    },
+    {
+      "q": "What does the quarterly access review CSV contain?",
+      "a": "One row per IAM user with groups, direct policies, console access, MFA, key status and rotation and last console sign-in, plus empty keep or remove, approved by and date columns for the owner to sign."
+    },
+    {
+      "q": "Which columns does the CSV for Vanta or Drata uploads have?",
+      "a": "control_id, control, tsc, status, resource, detail, evidence_file and collected_at, one row per control and resource."
+    },
+    {
+      "q": "What raw AWS data is saved with the evidence?",
+      "a": "The raw API responses behind the checks, saved as JSON files per service, for example CloudTrail trails, security groups, IAM users and account summary, RDS instances and S3 buckets."
+    },
+    {
+      "q": "Can the evidence be collected automatically every week?",
+      "a": "Yes, a GitHub Actions workflow is ready to run every Monday at 07:00 Dominican Republic time and on demand. It is not active yet; it must be copied into the client's repository."
+    },
+    {
+      "q": "Where should the weekly evidence workflow live?",
+      "a": "In the client's private repository. Evidence is never published in a public repository."
+    },
+    {
+      "q": "Why use OIDC instead of access keys for the weekly run?",
+      "a": "OIDC gives GitHub Actions short-lived credentials, so no long-lived key is stored. The client's role trusts only that repository and the main branch."
+    },
+    {
+      "q": "How long are the weekly evidence files kept?",
+      "a": "The workflow uploads each run's folder as an artifact retained for 400 days."
+    },
+    {
+      "q": "What does the OpenTofu hardening module change in the account?",
+      "a": "Password policy, MFA by group, an OIDC role for CI, S3 Block Public Access, KMS with rotation, multi-region CloudTrail, GuardDuty, Config, Security Hub, EBS encryption, a closed default group, SSH only from VPN, encrypted RDS and AWS Backup."
+    },
+    {
+      "q": "How are hardening changes reviewed before they reach the account?",
+      "a": "They are applied as code through a pull request, so the firm and the client can read the plan before anything changes."
+    },
+    {
+      "q": "Does the hardening recreate resources the client already has?",
+      "a": "No. Existing resources are imported into the code instead of being recreated; in the lab 2 were imported."
+    },
+    {
+      "q": "How is an unencrypted RDS database fixed without losing data?",
+      "a": "A snapshot is copied with encryption and a new encrypted instance is restored from it. The old database is retired only after cutover, with written approval."
+    },
+    {
+      "q": "Which operations need the client's written approval?",
+      "a": "Deleting the old access key, retiring the over-privileged user, the user's MFA enrollment and retiring the unencrypted database after cutover."
+    },
+    {
+      "q": "Who turns on MFA for the AWS root user?",
+      "a": "The account owner, in the AWS console. It can't be done by API, so it stays with the owner and the control fails until they do it."
+    },
+    {
+      "q": "How does the hardening handle SSH access to servers?",
+      "a": "It replaces SSH and RDP open to the Internet with an admin security group that allows SSH only from the VPN's address range."
+    },
+    {
+      "q": "What backup setup does the hardening module add?",
+      "a": "An AWS Backup vault and a daily plan that selects resources by tag, besides RDS automated backups kept 7 days or more."
+    },
+    {
+      "q": "Which SOC 2 policy templates are included?",
+      "a": "Five, in English and Spanish: access control, logging and monitoring, change management, backup and recovery, and encryption and network."
+    },
+    {
+      "q": "Can the policy templates be handed to a client as they are?",
+      "a": "No. They are starting points that the client's leadership adapts and approves, the audit firm decides if they are sufficient, and a lawyer should review them first. This is not legal advice."
+    },
+    {
+      "q": "How do the policy templates link to the technical controls?",
+      "a": "Each template names its Trust Services Criteria and the collector controls that evidence it; for example, access control covers CC6.1 to CC6.3 with seven IAM checks."
+    },
+    {
+      "q": "Can my client's team use Terraform instead of OpenTofu?",
+      "a": "Yes. OpenTofu was chosen for its open MPL-2.0 license, but the same HCL works with Terraform using the hashicorp/aws provider."
+    },
+    {
+      "q": "How does a CPA firm start working with you on a client's AWS?",
+      "a": "Book a 15-minute call from the page or write by email; the linked page How the subcontracting works explains the arrangement."
+    },
+    {
+      "q": "Does my client need to give you admin access to their AWS account?",
+      "a": "No. Evidence is collected with the read-only role, changes go as reviewable code through a pull request, and sensitive operations need written approval."
+    },
+    {
+      "q": "What do I need installed to run the collector myself?",
+      "a": "Python 3.12 and the packages in requirements.txt, plus an AWS profile that can assume the client's read-only role."
+    },
+    {
+      "q": "Can my firm run the collector itself without hiring you?",
+      "a": "Yes, the code is MIT-licensed and the README has the commands. Hiring covers the hands-on AWS work: hardening, approved operations and the evidence handover."
+    },
+    {
+      "q": "How are evidence folders organized between runs?",
+      "a": "Each run writes a dated folder labelled by phase, such as before, after or weekly, so successive collections don't overwrite each other."
+    },
+    {
+      "q": "What does the controls.json file record for each control?",
+      "a": "The control ID and name, its Trust Services Criteria, PASS or FAIL, the resource checked and a short detail of what was found."
+    },
+    {
+      "q": "What does the run summary show at a glance?",
+      "a": "The account and regions, how many controls passed, the number of unintended public resources, the count of read-only API calls and the status of each control."
+    },
+    {
+      "q": "Does the collector map findings to ISO 27001 or other frameworks?",
+      "a": "No. The 25 controls are mapped only to the SOC 2 Trust Services Criteria."
+    },
+    {
+      "q": "How can my client remove the collector's access when the work ends?",
+      "a": "By deleting the CloudFormation stack, which removes the read-only role; without it the collector can no longer get in."
+    },
+    {
+      "q": "What do the SecurityAudit and ViewOnlyAccess policies allow?",
+      "a": "Both are AWS-managed read-only policies: SecurityAudit reads security configuration and ViewOnlyAccess lists and describes resources. Neither allows creating, changing or deleting anything."
+    },
+    {
+      "q": "Does the collector read the files in S3 or the records in the databases?",
+      "a": "No. The 25 controls look at configuration such as policies, encryption, public access and logging, not at the content stored inside buckets or databases."
+    },
+    {
+      "q": "How does the hardening enforce MFA for developers?",
+      "a": "Developers go in an IAM group with a policy that requires MFA, and each user enrolls a device as an approved operation."
+    },
+    {
+      "q": "Which KMS keys does the hardening create?",
+      "a": "Customer-managed KMS keys for data and for the application, with yearly rotation turned on."
+    },
+    {
+      "q": "Where do the CloudTrail logs go after the hardening?",
+      "a": "To a dedicated log bucket that is private, encrypted, versioned and TLS-only, fed by a multi-region trail with file validation."
+    },
+    {
+      "q": "Could the hardening break my client's production without warning?",
+      "a": "The plan is reviewed in a pull request before it applies, destructive operations need written approval, and in the lab a test required zero destroyed resources. A real account still needs its own review."
+    },
+    {
+      "q": "Does it check every AWS region the client has?",
+      "a": "Region-wide settings such as GuardDuty, AWS Config, Security Hub and EBS default encryption are checked per region; the lab covered two regions."
+    },
+    {
+      "q": "How long does the daily AWS Backup plan keep recovery points?",
+      "a": "The plan runs every day at 07:00 UTC and deletes each recovery point after 35 days, encrypted with the data KMS key."
     }
   ],
   "/es/": [
     {
-      "q": "¿El recolector de evidencias SOC 2 hace cambios en la cuenta de AWS de mi cliente?",
-      "a": "No, el recolector es de solo lectura: su sesión boto3 bloquea en el código cualquier llamada que no sea de lectura (solo Get/List/Describe). El cliente despliega un rol con las políticas SecurityAudit y ViewOnlyAccess de AWS, ExternalId y MFA obligatoria."
+      "q": "¿Qué son los Trust Services Criteria de SOC 2?",
+      "a": "Son los criterios del AICPA contra los que se mide un examen SOC 2, agrupados en seguridad, disponibilidad, integridad del procesamiento, confidencialidad y privacidad. Seguridad, los criterios comunes con prefijo CC, siempre entra."
     },
     {
-      "q": "¿Qué controles de AWS revisa para los Trust Services Criteria de SOC 2?",
-      "a": "25 controles mapeados a criterios como CC6.1, CC6.3, CC6.6, CC6.7, CC7.1, CC7.2 y A1.2, sobre IAM, S3, grupos de seguridad, EBS, RDS, KMS, CloudTrail, GuardDuty, AWS Config, Security Hub y AWS Backup."
+      "q": "¿Qué cubre el criterio CC6.1 de SOC 2 en AWS?",
+      "a": "CC6.1 trata de la seguridad del acceso lógico. Aquí lo evidencian el MFA del root y que no tenga claves, la política de contraseñas, el MFA de usuarios de consola, la edad de las claves, el bloqueo de acceso público, el cifrado por defecto y la rotación KMS."
     },
     {
-      "q": "¿Qué incluye la carpeta de evidencias para la auditoría?",
-      "a": "Resultado por control, datos crudos de la API, un CSV de revisión trimestral de accesos para que el dueño lo firme, un CSV para subir como evidencia a Vanta o Drata, un informe con la marca de la firma y un manifiesto SHA-256."
+      "q": "¿Qué significa CC6.6 para una cuenta de AWS?",
+      "a": "CC6.6 cubre la protección frente a amenazas de fuera del límite del sistema. El recolector revisa que SSH y RDP no estén abiertos a Internet, que el grupo de seguridad por defecto no tenga reglas y que RDS y los buckets no sean públicos."
     },
     {
-      "q": "¿Se integra de forma nativa con Vanta o Drata?",
-      "a": "No. La exportación CSV es un archivo genérico para subir como evidencia, no una integración nativa con Vanta o Drata."
+      "q": "¿Qué revisiones de AWS respaldan el criterio CC7.2 de SOC 2?",
+      "a": "CC7.2 trata del monitoreo de anomalías y eventos de seguridad. El recolector revisa un CloudTrail multirregión que esté registrando, la validación de los archivos de CloudTrail y GuardDuty activo en cada región."
     },
     {
-      "q": "¿Usted emite el informe SOC 2 o le vende directamente a mis clientes?",
-      "a": "No. Trabajo como subcontratista de firmas CPA y consultoras vCISO, con una tarifa acordada con la firma y con su marca. Solo la firma CPA emite el informe SOC 2, y no le vendo directamente a sus clientes."
+      "q": "¿Qué revisa el criterio de disponibilidad A1.2 en este recolector?",
+      "a": "A1.2 se relaciona con copias y recuperación. El recolector revisa el versionado de S3, que las copias automáticas de RDS se guarden 7 días o más y que exista un plan de AWS Backup."
     },
     {
-      "q": "¿Se ha probado en una cuenta real de AWS?",
-      "a": "Todavía no: todo corrió contra moto, un AWS simulado, donde los controles que pasan subieron del 4 % al 96 %. Una cuenta real mostrará cosas que la simulación no puede, como costos, latencia y ajustes de la organización."
+      "q": "¿Cómo se revisa CC6.7 en los buckets de S3?",
+      "a": "CC6.7 se refiere a proteger los datos en tránsito. El recolector revisa que cada bucket rechace las peticiones que no usan TLS."
+    },
+    {
+      "q": "¿Qué servicios de AWS aportan evidencia para CC7.1?",
+      "a": "AWS Config grabando y Security Hub activo en cada región, que ayudan a detectar cambios de configuración y debilidades conocidas."
+    },
+    {
+      "q": "¿Qué controles se asocian a CC8.1 y a C1.1?",
+      "a": "CC8.1, gestión de cambios, se apoya en CloudTrail multirregión y AWS Config. C1.1, confidencialidad, se apoya en el cifrado por defecto de S3, EBS y RDS."
+    },
+    {
+      "q": "¿Qué es la cuenta de laboratorio «Agenda Ceiba (demo)»?",
+      "a": "Una empresa ficticia simulada en moto con un ID de cuenta falso y dos regiones, us-east-1 y us-west-2, sembrada con 18 configuraciones incorrectas y 3 correctas."
+    },
+    {
+      "q": "¿Qué es moto y por qué se usó en lugar de una cuenta real de AWS?",
+      "a": "Moto es una biblioteca de Python de código abierto (Apache-2.0) que simula las API de AWS en local. Permitió medir la detección y el endurecimiento de forma repetible sin crear una cuenta de AWS."
+    },
+    {
+      "q": "¿Cuántas de las configuraciones incorrectas sembradas detectó el recolector?",
+      "a": "Detectó las 18 fallas sembradas, y las 3 configuraciones correctas no dieron ningún falso positivo."
+    },
+    {
+      "q": "¿Por qué sembrar configuraciones correctas en un laboratorio de SOC 2?",
+      "a": "Para detectar falsos positivos: un bucket privado, cifrado, versionado y solo TLS, un grupo de seguridad web con el 443 abierto a propósito y un root sin claves no deben dar hallazgos."
+    },
+    {
+      "q": "¿Cómo trata un grupo de seguridad abierto a Internet a propósito?",
+      "a": "Un grupo web con el puerto 443 abierto y la etiqueta publico-intencional=si no dio hallazgo, mientras que SSH o RDP abiertos a 0.0.0.0/0 siempre son hallazgo."
+    },
+    {
+      "q": "¿Por qué el resultado final es 96 % y no 100 %?",
+      "a": "El MFA del usuario root no se puede activar por API. Ese control sigue fallando a propósito hasta que el dueño de la cuenta lo active en la consola."
+    },
+    {
+      "q": "¿Cuántos controles pasaban antes y después del endurecimiento?",
+      "a": "1 de 25 antes (4 %) y 24 de 25 después (96 %), en la cuenta simulada."
+    },
+    {
+      "q": "¿Cuántos recursos públicos no intencionados quedaron tras el endurecimiento?",
+      "a": "Ninguno: los recursos públicos no intencionados pasaron de 3 a 0 en el laboratorio, y el grupo web público a propósito quedó tal como estaba etiquetado."
+    },
+    {
+      "q": "¿Cómo salió el escaneo SOC 2 de Prowler sobre la misma simulación?",
+      "a": "Prowler 5.53.0, ejecutado desde su imagen oficial de Docker con el marco soc2_aws, pasó de 11 PASS y 47 FAIL (19 %) a 40 PASS y 33 FAIL (55 %)."
+    },
+    {
+      "q": "¿Por qué Prowler sigue mostrando fallas después del endurecimiento?",
+      "a": "Prowler revisa más que estos 25 controles. Los 28 checks que siguen fallando, como alarmas de CloudWatch, NACL abiertas, registro de acceso a S3 y Object Lock, son el pendiente de la siguiente iteración, no se esconden."
+    },
+    {
+      "q": "¿Por qué Prowler reportó al principio miles de hallazgos de instantáneas?",
+      "a": "Las AMI de ejemplo de moto generaban unos 5.500 hallazgos de instantáneas que no eran de la cuenta. Desactivar las AMI por defecto de moto quitó ese ruido."
+    },
+    {
+      "q": "¿Por qué no se usó Steampipe en este proyecto?",
+      "a": "No tiene versión nativa para Windows y su plugin de AWS necesitaría configurar sus propios endpoints contra moto. Prowler ya daba el contraste independiente."
+    },
+    {
+      "q": "¿Qué pasos se aplicaron con boto3 en vez de OpenTofu en el laboratorio?",
+      "a": "Cuatro: el bloqueo de acceso público de S3 en la cuenta, CloudTrail multirregión con validación, Security Hub en las dos regiones y restaurar RDS desde la copia cifrada, porque el proveedor y moto no se llevan bien. En una cuenta real lo hace la IaC."
+    },
+    {
+      "q": "¿Cuánto cuesta ejecutar el laboratorio de AWS?",
+      "a": "US$0, porque es simulado. El costo en una cuenta real no se midió; servicios como CloudTrail, GuardDuty, Config, Security Hub, KMS, AWS Backup y el almacenamiento S3 son los que generarían cargos."
+    },
+    {
+      "q": "¿Cuántas llamadas a la API de AWS hace una recolección de evidencias?",
+      "a": "En el laboratorio, 85 llamadas por corrida, todas de solo lectura."
+    },
+    {
+      "q": "¿Qué problemas de IAM se sembraron en la cuenta simulada?",
+      "a": "Root sin MFA, sin política de contraseñas, un usuario de consola sin MFA, una clave de acceso de 400 días y una política que concede todas las acciones sobre todos los recursos adjunta directamente a un usuario."
+    },
+    {
+      "q": "¿Qué configuraciones incorrectas de S3 se sembraron en el laboratorio?",
+      "a": "Un bucket público por su política y por su ACL, ese mismo bucket sin cifrado, sin política solo TLS y sin versionado, y la cuenta sin bloqueo de acceso público."
+    },
+    {
+      "q": "¿Qué problemas de red y de base de datos se sembraron?",
+      "a": "Un grupo de seguridad con SSH y RDP abiertos a 0.0.0.0/0, el grupo por defecto con reglas, el cifrado por defecto de EBS apagado en las dos regiones y una base RDS sin cifrar, pública y sin copias automáticas."
+    },
+    {
+      "q": "¿Qué servicios de registro y monitoreo faltaban al principio?",
+      "a": "No había CloudTrail, GuardDuty, AWS Config, Security Hub ni plan de AWS Backup, y una clave KMS no tenía rotación."
+    },
+    {
+      "q": "¿Para quién es este caso de evidencias SOC 2 en AWS?",
+      "a": "Para firmas CPA pequeñas y consultoras vCISO que preparan a un cliente para una auditoría SOC 2 y necesitan el trabajo práctico en AWS hecho con su propia marca."
+    },
+    {
+      "q": "¿Qué es un vCISO?",
+      "a": "Un CISO virtual o fraccional: un responsable de seguridad externo que trabaja a tiempo parcial para varias empresas y a menudo las guía en marcos como SOC 2."
+    },
+    {
+      "q": "¿Qué significa preparación para SOC 2 (readiness)?",
+      "a": "Es el trabajo antes de la auditoría: encontrar brechas, corregirlas y reunir evidencias para que el auditor pueda probar los controles. No es la auditoría en sí."
+    },
+    {
+      "q": "¿Puedo filtrar las evidencias de muestra por criterio SOC 2 en la página?",
+      "a": "Sí. El explorador filtra por Trust Services Criterion y cambia entre antes y después del endurecimiento, con los mismos archivos que se pueden descargar."
+    },
+    {
+      "q": "¿Qué archivos de muestra puedo descargar del caso?",
+      "a": "El informe de después con marca, el informe de antes, el CSV para subir a Vanta o Drata, el CSV de revisión trimestral de accesos, el manifiesto SHA-256, la plantilla del rol de solo lectura y cinco plantillas de políticas."
+    },
+    {
+      "q": "¿Qué diferencia hay entre SOC 2 Tipo 1 y Tipo 2?",
+      "a": "Un informe Tipo 1 evalúa si los controles están bien diseñados en un momento dado; un Tipo 2 además prueba si funcionaron de forma efectiva durante un periodo."
+    },
+    {
+      "q": "¿Por qué las evidencias SOC 2 deben recolectarse varias veces en el tiempo?",
+      "a": "Cuando el auditor prueba controles durante un periodo, las evidencias fechadas de varios momentos muestran que el control siguió funcionando, no solo que se arregló una vez antes de la auditoría."
+    },
+    {
+      "q": "¿Por qué importa el MFA del usuario root de AWS para SOC 2?",
+      "a": "El root tiene control total de la cuenta, así que una contraseña robada sin MFA es un compromiso total. La buena práctica es root con MFA de hardware, sin claves de acceso y sin uso diario."
+    },
+    {
+      "q": "¿Por qué rotar las claves de acceso de AWS en 90 días o menos?",
+      "a": "Una clave de larga vida que se filtra le sirve al atacante hasta que cambia. El recolector marca las claves activas de más de 90 días, y los roles temporales con OIDC evitan las claves largas."
+    },
+    {
+      "q": "¿Por qué es un problema una política IAM que permite todo sobre todo?",
+      "a": "Da poder de administrador total a quien la tenga y rompe el mínimo privilegio. El recolector marca bajo CC6.3 cualquier política propia adjunta que conceda todas las acciones sobre todos los recursos."
+    },
+    {
+      "q": "¿Qué es el bloqueo de acceso público de S3 a nivel de cuenta?",
+      "a": "Un ajuste que anula las políticas y ACL de bucket que harían públicos los datos, en todos los buckets de la cuenta. Es uno de los 25 controles."
+    },
+    {
+      "q": "¿Por qué los buckets de S3 deben rechazar peticiones sin TLS?",
+      "a": "Para que los datos nunca viajen sin cifrar. Una política de bucket que niega las peticiones sin transporte seguro lo impone a cualquier cliente."
+    },
+    {
+      "q": "¿Qué hace la validación de archivos de registro de CloudTrail?",
+      "a": "Crea archivos de resumen firmados para poder demostrar después si los registros de CloudTrail se modificaron o borraron tras entregarse."
+    },
+    {
+      "q": "¿Por qué revisar GuardDuty en cada región, incluso las que no se usan?",
+      "a": "Un atacante con credenciales robadas puede crear recursos en regiones que usted nunca usa. El recolector revisa GuardDuty, Config, Security Hub y el cifrado de EBS por región."
+    },
+    {
+      "q": "¿El caso usa datos de AWS de algún cliente real?",
+      "a": "No. Todo sale del laboratorio ficticio Agenda Ceiba en una cuenta falsa; ninguna cifra viene de una cuenta real de AWS."
+    },
+    {
+      "q": "¿Quién construyó el caso del recolector de evidencias SOC 2?",
+      "a": "Jeremy López, de Jeiperd Solutions, con base en República Dominicana (UTC-4). Es trabajo de preparación: no emite informes SOC 2."
+    },
+    {
+      "q": "¿El recolector de evidencias SOC 2 es de código abierto?",
+      "a": "Sí, el repositorio es público en GitHub con licencia MIT."
+    },
+    {
+      "q": "¿Cómo se probó la propia página del caso?",
+      "a": "Pasan 13 de 13 pruebas automáticas y la página tuvo 0 violaciones de accesibilidad con axe en inglés y español, en modo claro y oscuro."
+    },
+    {
+      "q": "¿El endurecimiento destruyó algún recurso en el laboratorio?",
+      "a": "No. La corrida de OpenTofu importó 2 recursos, añadió 40, cambió 2 y no destruyó ninguno, y un test exige ese cero."
+    },
+    {
+      "q": "¿Por qué el primer plan intentó destruir una clave KMS importada?",
+      "a": "Moto no devuelve el campo de uso de la clave, así que el plan veía una diferencia y quería reemplazarla. Ignorar cambios en esos campos lo resolvió, porque destruir una clave de datos sería catastrófico."
+    },
+    {
+      "q": "¿Pasar estos 25 controles de AWS significa que mi cliente pasará SOC 2?",
+      "a": "No. Cubren parte de los controles técnicos de AWS; SOC 2 también mira políticas, personas, proveedores y procesos, y solo el auditor decide si los controles son suficientes."
+    },
+    {
+      "q": "¿El recolector funciona con Azure o Google Cloud?",
+      "a": "No. El recolector, el módulo de endurecimiento y el rol de solo lectura están hechos solo para AWS."
+    },
+    {
+      "q": "¿Se ha corrido contra AWS Organizations con varias cuentas?",
+      "a": "No. El laboratorio es una sola cuenta simulada, y los ajustes a nivel de organización están entre lo que la simulación no puede mostrar."
     }
   ],
   "/es/evidencias-soc2/": [
@@ -101,6 +629,182 @@
     {
       "q": "¿Se ha probado en una cuenta real de AWS?",
       "a": "Todavía no: todo corrió contra moto, un AWS simulado, donde los controles que pasan subieron del 4 % al 96 %. Una cuenta real mostrará cosas que la simulación no puede, como costos, latencia y ajustes de la organización."
+    },
+    {
+      "q": "¿Cómo le da mi cliente acceso al recolector a su cuenta de AWS?",
+      "a": "El cliente despliega una pila de CloudFormation con rol-auditor.yaml, indicando el ID de 12 dígitos de la cuenta del auditor, un ExternalId de al menos 16 caracteres acordado por escrito y la duración de la sesión."
+    },
+    {
+      "q": "¿Qué es un ExternalId y por qué lo exige el rol de solo lectura?",
+      "a": "Es un valor secreto compartido que el rol comprueba al asumirse, y evita el problema del «confused deputy», en el que un tercero engaña a un contratista para usar su acceso sobre la cuenta equivocada."
+    },
+    {
+      "q": "¿Cuánto dura una sesión con el rol de auditor?",
+      "a": "Entre 15 y 60 minutos; la plantilla usa por defecto el máximo de 3.600 segundos."
+    },
+    {
+      "q": "¿Qué pasa si el código del recolector intenta una llamada de escritura?",
+      "a": "La llamada se bloquea en el código con un error antes de llegar a AWS: solo pasan operaciones de lectura como Get, List, Describe, Head, Lookup, Search y BatchGet, y un test lo comprueba."
+    },
+    {
+      "q": "¿Qué comando ejecuta el recolector contra una cuenta real?",
+      "a": "python -m evidencias.recolector --perfil client-auditor --firma \"Nombre de la firma\" --salida out/ , con el perfil de AWS que asume el rol de solo lectura del cliente."
+    },
+    {
+      "q": "¿Cómo pongo el nombre de mi firma en el informe de evidencias?",
+      "a": "Se pasa el nombre de la firma con la opción --firma; el informe HTML se genera con esa marca."
+    },
+    {
+      "q": "¿En qué idiomas se genera el informe de evidencias?",
+      "a": "Inglés y español: cada corrida produce las dos versiones del informe."
+    },
+    {
+      "q": "¿Para qué sirve el manifiesto SHA-256 de la carpeta de evidencias?",
+      "a": "Lista el hash SHA-256 de cada archivo de la carpeta, para que cualquiera pueda comprobar después que ninguna evidencia se modificó tras la recolección."
+    },
+    {
+      "q": "¿Qué contiene el CSV de revisión trimestral de accesos?",
+      "a": "Una fila por usuario IAM con grupos, políticas directas, acceso a consola, MFA, estado y rotación de claves y último acceso, más columnas vacías de mantener o quitar, aprobado por y fecha para que firme el dueño."
+    },
+    {
+      "q": "¿Qué columnas tiene el CSV para subir a Vanta o Drata?",
+      "a": "control_id, control, tsc, status, resource, detail, evidence_file y collected_at, una fila por control y recurso."
+    },
+    {
+      "q": "¿Qué datos crudos de AWS se guardan con las evidencias?",
+      "a": "Las respuestas de la API que sostienen las revisiones, guardadas en JSON por servicio, por ejemplo rastros de CloudTrail, grupos de seguridad, usuarios y resumen de IAM, instancias RDS y buckets S3."
+    },
+    {
+      "q": "¿Se pueden recolectar las evidencias automáticamente cada semana?",
+      "a": "Sí, hay un flujo de GitHub Actions listo para correr cada lunes a las 07:00 hora de República Dominicana y a demanda. Aún no está activo; hay que copiarlo al repositorio del cliente."
+    },
+    {
+      "q": "¿Dónde debe estar el flujo semanal de evidencias?",
+      "a": "En el repositorio privado del cliente. Las evidencias nunca se publican en un repositorio público."
+    },
+    {
+      "q": "¿Por qué usar OIDC en vez de claves de acceso para la corrida semanal?",
+      "a": "OIDC da a GitHub Actions credenciales temporales, así que no se guarda ninguna clave de larga vida. El rol del cliente solo confía en ese repositorio y en la rama main."
+    },
+    {
+      "q": "¿Cuánto tiempo se guardan los archivos de evidencias semanales?",
+      "a": "El flujo sube la carpeta de cada corrida como artefacto con retención de 400 días."
+    },
+    {
+      "q": "¿Qué cambia en la cuenta el módulo de endurecimiento con OpenTofu?",
+      "a": "Política de contraseñas, MFA por grupo, rol OIDC para CI, bloqueo de acceso público de S3, KMS con rotación, CloudTrail multirregión, GuardDuty, Config, Security Hub, cifrado de EBS, grupo por defecto cerrado, SSH solo desde VPN, RDS cifrado y AWS Backup."
+    },
+    {
+      "q": "¿Cómo se revisan los cambios de endurecimiento antes de llegar a la cuenta?",
+      "a": "Se aplican como código mediante un pull request, así la firma y el cliente pueden leer el plan antes de que cambie nada."
+    },
+    {
+      "q": "¿El endurecimiento vuelve a crear recursos que el cliente ya tiene?",
+      "a": "No. Los recursos existentes se importan al código en lugar de recrearse; en el laboratorio se importaron 2."
+    },
+    {
+      "q": "¿Cómo se corrige una base RDS sin cifrar sin perder datos?",
+      "a": "Se copia una instantánea con cifrado y se restaura una instancia nueva cifrada desde ella. La base vieja se retira solo después del cambio, con aprobación por escrito."
+    },
+    {
+      "q": "¿Qué operaciones necesitan la aprobación por escrito del cliente?",
+      "a": "Borrar la clave de acceso vieja, retirar el usuario con privilegios excesivos, el registro del MFA del usuario y retirar la base sin cifrar después del cambio."
+    },
+    {
+      "q": "¿Quién activa el MFA del usuario root de AWS?",
+      "a": "El dueño de la cuenta, en la consola de AWS. No se puede hacer por API, así que queda en sus manos y el control falla hasta que lo haga."
+    },
+    {
+      "q": "¿Cómo maneja el endurecimiento el acceso SSH a los servidores?",
+      "a": "Reemplaza SSH y RDP abiertos a Internet por un grupo de seguridad de administración que solo permite SSH desde el rango de direcciones de la VPN."
+    },
+    {
+      "q": "¿Qué configuración de copias añade el módulo de endurecimiento?",
+      "a": "Una bóveda de AWS Backup y un plan diario que selecciona recursos por etiqueta, además de las copias automáticas de RDS de 7 días o más."
+    },
+    {
+      "q": "¿Qué plantillas de políticas SOC 2 se incluyen?",
+      "a": "Cinco, en inglés y español: control de acceso, registro y monitoreo, gestión de cambios, copias y recuperación, y cifrado y red."
+    },
+    {
+      "q": "¿Se pueden entregar las plantillas de políticas a un cliente tal cual?",
+      "a": "No. Son un punto de partida que la dirección del cliente adapta y aprueba, la firma auditora decide si bastan y conviene que un abogado las revise antes. Esto no es asesoría legal."
+    },
+    {
+      "q": "¿Cómo se vinculan las plantillas de políticas con los controles técnicos?",
+      "a": "Cada plantilla nombra sus Trust Services Criteria y los controles del recolector que la evidencian; por ejemplo, control de acceso cubre CC6.1 a CC6.3 con siete revisiones de IAM."
+    },
+    {
+      "q": "¿El equipo de mi cliente puede usar Terraform en vez de OpenTofu?",
+      "a": "Sí. Se eligió OpenTofu por su licencia abierta MPL-2.0, pero el mismo HCL funciona con Terraform y el proveedor hashicorp/aws."
+    },
+    {
+      "q": "¿Cómo empieza una firma CPA a trabajar con usted en el AWS de un cliente?",
+      "a": "Reserve una llamada de 15 minutos desde la página o escriba por correo; la página enlazada «Cómo funciona la subcontratación» explica el acuerdo."
+    },
+    {
+      "q": "¿Mi cliente tiene que darle acceso de administrador a su cuenta de AWS?",
+      "a": "No. Las evidencias se recolectan con el rol de solo lectura, los cambios van como código revisable en un pull request y las operaciones delicadas necesitan aprobación por escrito."
+    },
+    {
+      "q": "¿Qué necesito instalado para ejecutar el recolector yo mismo?",
+      "a": "Python 3.12 y los paquetes de requirements.txt, más un perfil de AWS que pueda asumir el rol de solo lectura del cliente."
+    },
+    {
+      "q": "¿Mi firma puede ejecutar el recolector por su cuenta sin contratarlo?",
+      "a": "Sí, el código tiene licencia MIT y el README trae los comandos. La contratación cubre el trabajo práctico en AWS: endurecimiento, operaciones aprobadas y entrega de evidencias."
+    },
+    {
+      "q": "¿Cómo se organizan las carpetas de evidencias entre corridas?",
+      "a": "Cada corrida escribe una carpeta con fecha y una etiqueta de fase, como antes, después o semanal, para que las recolecciones no se pisen."
+    },
+    {
+      "q": "¿Qué registra el archivo controles.json de cada control?",
+      "a": "El ID y el nombre del control, sus Trust Services Criteria, PASS o FAIL, el recurso revisado y un detalle breve de lo encontrado."
+    },
+    {
+      "q": "¿Qué muestra de un vistazo el resumen de cada corrida?",
+      "a": "La cuenta y las regiones, cuántos controles pasaron, el número de recursos públicos no intencionados, las llamadas de lectura a la API y el estado de cada control."
+    },
+    {
+      "q": "¿El recolector asocia los hallazgos a ISO 27001 u otros marcos?",
+      "a": "No. Los 25 controles están asociados solo a los Trust Services Criteria de SOC 2."
+    },
+    {
+      "q": "¿Cómo retira mi cliente el acceso del recolector cuando termina el trabajo?",
+      "a": "Borrando la pila de CloudFormation, lo que elimina el rol de solo lectura; sin él, el recolector ya no puede entrar."
+    },
+    {
+      "q": "¿Qué permiten las políticas SecurityAudit y ViewOnlyAccess?",
+      "a": "Ambas son políticas de solo lectura administradas por AWS: SecurityAudit lee la configuración de seguridad y ViewOnlyAccess lista y describe recursos. Ninguna permite crear, cambiar ni borrar nada."
+    },
+    {
+      "q": "¿El recolector lee los archivos de S3 o los registros de las bases de datos?",
+      "a": "No. Los 25 controles miran configuración como políticas, cifrado, acceso público y registros, no el contenido guardado en los buckets o bases de datos."
+    },
+    {
+      "q": "¿Cómo exige el endurecimiento el MFA a los desarrolladores?",
+      "a": "Los desarrolladores van en un grupo IAM con una política que exige MFA, y cada usuario registra su dispositivo como operación aprobada."
+    },
+    {
+      "q": "¿Qué claves KMS crea el endurecimiento?",
+      "a": "Claves KMS administradas por el cliente para los datos y para la aplicación, con rotación anual activada."
+    },
+    {
+      "q": "¿A dónde van los registros de CloudTrail tras el endurecimiento?",
+      "a": "A un bucket de registros dedicado, privado, cifrado, versionado y solo TLS, alimentado por un rastro multirregión con validación de archivos."
+    },
+    {
+      "q": "¿El endurecimiento podría romper la producción de mi cliente sin aviso?",
+      "a": "El plan se revisa en un pull request antes de aplicarse, las operaciones destructivas piden aprobación por escrito y en el laboratorio un test exigió cero recursos destruidos. Una cuenta real igual necesita su propia revisión."
+    },
+    {
+      "q": "¿Revisa todas las regiones de AWS que tenga el cliente?",
+      "a": "Los ajustes por región como GuardDuty, AWS Config, Security Hub y el cifrado por defecto de EBS se revisan región por región; el laboratorio cubrió dos regiones."
+    },
+    {
+      "q": "¿Cuánto tiempo guarda el plan diario de AWS Backup los puntos de recuperación?",
+      "a": "El plan corre cada día a las 07:00 UTC y borra cada punto de recuperación a los 35 días, cifrado con la clave KMS de datos."
     }
   ]
 }
