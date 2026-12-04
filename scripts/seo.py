@@ -25,6 +25,51 @@ def _cargar_negocio() -> dict:
 
 
 NEGOCIO = _cargar_negocio()
+
+
+def _cargar_centro() -> dict:
+    """_centro_servicios.json (PLAN-POSICIONAR-SERVICIOS-SIN-DOMINIO): servicio → página del centro, repos y texto con precio."""
+    aqui = Path(__file__).resolve()
+    for c in (aqui.parent / "_centro_servicios.json", aqui.parents[2] / "_centro_servicios.json" if len(aqui.parents) > 2 else None):
+        if c and c.exists():
+            try:
+                return json.loads(c.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                return {}
+    return {}
+
+
+CENTRO = _cargar_centro()
+CONTRATAR_CSS = """.seo-contratar{margin:2.5rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.5rem}
+.seo-contratar p{margin:0}
+.seo-contratar a{font-weight:600}
+"""
+
+
+def _contratar(doc: str, repo: str, host: str, es: bool) -> str:
+    """Bloque visible «contratar este servicio» antes del pie, que lleva a la página del servicio en el centro.
+    Las webs que no son de un servicio del centro solo cambian el enlace del pie al directorio de todos los servicios.
+    Sin canonical cruzado: cada web conserva su URL."""
+    doc = re.sub(r'<div class="seo-contratar">.*?</div>\n?', "", doc, flags=re.S)
+    centro = (CENTRO.get("centro") or "").rstrip("/")
+    if not centro or (host and centro.split("//")[-1] in host):
+        return doc
+    lang = "es" if es else "en"
+    dire = (CENTRO.get("directorio") or {}).get(lang)
+    if dire:
+        txt = "Todos los servicios de Jeiperd Solutions" if es else "All services from Jeiperd Solutions"
+        doc = re.sub(r'(<p class="seo-red"><a href=")[^"]*(">)[^<]*(</a>)', lambda m: m.group(1) + centro + dire + m.group(2) + txt + m.group(3),
+                     doc, count=1)
+    serv = next((s for s in (CENTRO.get("servicios") or {}).values() if repo in s.get("repos", [])), None)
+    if serv and serv.get(lang) and (serv.get("texto") or {}).get(lang) and "<footer" in doc:
+        enlace = "Contratar este servicio" if es else "Hire this service"
+        bloque = (f'<div class="seo-contratar"><p>{html.escape(serv["texto"][lang], quote=False)}. '
+                  f'<a href="{centro}{serv[lang]}">{enlace}</a></p></div>\n')
+        # dentro del <footer> (al principio), para que quede en un landmark (axe: region) y se vea justo antes del pie
+        i = doc.rfind("<footer")
+        j = doc.find(">", i) + 1
+        doc = doc[:j] + "\n" + bloque + doc[j:]
+    return doc
 HUB = NEGOCIO.get("url_servicios") or "https://jeiperd-servicios.vercel.app/"  # sitio central con todos los servicios (enlaces del pie, 404, llms.txt)
 
 
@@ -531,7 +576,7 @@ def completar(proyecto: Path) -> int:
             _p = re.sub(r"^https://[^/]+", "", _c) or "/"
             if _c and _p not in faqs:
                 faqs[_p] = faqs[_r]
-    (site / "seo-faq.css").write_text(FAQ_CSS, encoding="utf-8")
+    (site / "seo-faq.css").write_text(FAQ_CSS + CONTRATAR_CSS, encoding="utf-8")
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
         shutil.copy(seo_dir / "og.png", site / "og.png")
@@ -602,6 +647,7 @@ def completar(proyecto: Path) -> int:
             doc = doc[:i] + act + doc[i:]
             if 'href="/seo-faq.css"' not in doc:
                 doc = doc.replace("</head>", '<link rel="stylesheet" href="/seo-faq.css">\n</head>', 1)
+        doc = _contratar(doc, proyecto.resolve().name, host or "", es_d)
         doc = _faq(doc, faqs.get(ruta, []), es_d)
         canon = _canonical(doc)
         if not canon and host:
