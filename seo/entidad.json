@@ -1,0 +1,22 @@
+{
+ "nodos": [
+  {
+   "@type": "Service",
+   "name": "SOC 2 evidence on AWS for CPA firms",
+   "description": "Read-only tool that checks 25 AWS controls mapped to SOC 2 criteria, hardens with OpenTofu and writes dated evidence. See how subcontracting works.",
+   "url": "https://pp13-evidencias-soc2-aws.vercel.app/",
+   "serviceType": "SOC 2 evidence on AWS for CPA firms",
+   "areaServed": "Remote"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "SOC 2 evidence on AWS for CPA firms (demo code)",
+   "codeRepository": "https://github.com/lopezyjeremy321-gif/pp13-evidencias-soc2-aws",
+   "url": "https://pp13-evidencias-soc2-aws.vercel.app/",
+   "description": "Public source code of the demo shown on this page."
+  }
+ ],
+ "rutas": [
+  "/"
+ ]
+}

@@ -474,6 +474,28 @@ def _faq(doc: str, preguntas: list, es: bool) -> str:
     return doc
 
 
+def _entidad(seo_dir: Path):
+    """seo/entidad.json: un nodo JSON-LD, una lista de nodos, o {"nodos": [...], "rutas": ["/", "/es/", ...]}.
+    Tipos admitidos: Service, SoftwareSourceCode, TechArticle. Se añaden al @graph de esas rutas (por defecto / y /es/)
+    con provider (Service) o publisher (los demás) apuntando al negocio. Un nodo de otro tipo se ignora."""
+    f = seo_dir / "entidad.json"
+    if not f.exists():
+        return [], set()
+    d = json.loads(f.read_text(encoding="utf-8"))
+    rutas = ["/", "/es/"]
+    if isinstance(d, dict) and ("nodos" in d or "rutas" in d):
+        rutas = d.get("rutas") or rutas
+        d = d.get("nodos") or []
+    nodos = []
+    for n in d if isinstance(d, list) else [d]:
+        if not isinstance(n, dict) or n.get("@type") not in ("Service", "SoftwareSourceCode", "TechArticle"):
+            continue
+        n = {k: v for k, v in n.items() if k != "@context"}
+        n.setdefault("provider" if n["@type"] == "Service" else "publisher", ORG_ID)
+        nodos.append(n)
+    return nodos, set(rutas)
+
+
 def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
@@ -520,6 +542,7 @@ def completar(proyecto: Path) -> int:
     lj = proyecto / "negocio" / "creem-links.json"
     if lj.exists():
         links = json.loads(lj.read_text(encoding="utf-8"))
+    entidad, rutas_ent = _entidad(seo_dir)
     sitemap = set()
     if (site / "sitemap.xml").exists():
         sitemap = {re.sub(r"^https://[^/]+", "", u) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))}
@@ -610,6 +633,7 @@ def completar(proyecto: Path) -> int:
         bloque = "".join(f'<meta {a}="{k}" content="{html.escape(v, quote=True)}">\n' for a, k, v in nuevas)
         doc = _enlazar_org(doc)
         propio = re.sub(r'<script type="application/ld\+json" id="(seo-faq|seo-breadcrumb)">.*?</script>', "", doc, flags=re.S)
+        extra = entidad if ruta in rutas_ent else []
         if 'type="application/ld+json"' not in propio:
             grafo = [ORG,
                      {"@type": "BlogPosting" if es_articulo else "WebPage", "@id": (url or "") + "#pagina", "url": url, "name": titulo,
@@ -621,11 +645,13 @@ def completar(proyecto: Path) -> int:
                               "offers": [{"@type": "Offer", "name": l["nombre"], "price": str(l["precio"]), "priceCurrency": "USD", "url": l["url"],
                                           **({"priceSpecification": {"@type": "UnitPriceSpecification", "price": str(l["precio"]), "priceCurrency": "USD",
                                                                      "unitCode": "MON"}} if l["tipo"] == "mensual" else {})} for l in links]})
-            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")
+            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo + extra}, ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
-        elif not NEGOCIO_TIPOS.search(propio):
-            # la página trae su propio JSON-LD pero no dice quién es el negocio: se añade solo el Organization
-            ld = json.dumps({"@context": "https://schema.org"} | ORG, ensure_ascii=False).replace("</", "<\\/")
+        elif not NEGOCIO_TIPOS.search(propio) or extra:
+            # la página trae su propio JSON-LD: se añade el Organization si falta y las entidades de seo/entidad.json
+            grafo = ([] if NEGOCIO_TIPOS.search(propio) else [ORG]) + extra
+            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo} if len(grafo) > 1 else {"@context": "https://schema.org"} | grafo[0],
+                            ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
         # Vercel Web Analytics: sin cookies ni datos personales (no en sitios que prometen «sin analítica hasta decidir»)
         if ANALYTICS not in doc and not (seo_dir / "sin-analytics").exists():
